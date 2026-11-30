@@ -14,7 +14,7 @@ type ProductDetails = {
 };
 
 export default function Product() {
-  const { prodSlug } = useParams();
+  const { prodSlug, subSlug } = useParams();
   const [error, setError] = useState(false);
   const [product, setProduct] = useState<ProductDetails | null>(null);
 
@@ -35,11 +35,15 @@ export default function Product() {
   if (!product) return <p>Wczytywanie...</p>;
 
   return (
-    <ul className='product' id={product?.id}>
-      <li>{product?.name}</li>
-      <li>Cena: {product?.price} zł</li>
-      <li>Ilość: {product?.stock} szt.</li>
-      <li>{product?.description}</li>
-    </ul>
+    <div className="">
+      <h3>{subSlug}</h3>
+      <ul className='product' id={product?.id}>
+        <li>{product?.name}</li>
+        <li>Cena: {product?.price} zł</li>
+        <li>Ilość: {product?.stock} szt.</li>
+        <li>{product?.description}</li>
+      </ul>
+      <button>Dodaj do koszyka</button>
+    </div>
   );
 }
