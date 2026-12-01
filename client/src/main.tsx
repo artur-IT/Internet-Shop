@@ -13,6 +13,7 @@ import About from './pages/About/About.tsx'
 import ProductsList from './pages/ProductsList/ProductsList.tsx';
 import Product from './pages/Product/Product.tsx';
 import OrderHistory from './pages/OrderHistory/OrderHistory.tsx';
+import { ToastProvider } from './components/Toast/ToastProvider.tsx';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -21,30 +22,32 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} >
-          <Route path="/category/:slug" element={<Category />} />
-          <Route path="/category/:categorySlug/:subSlug" element={<ProductsList />} />
-          <Route path="/category/:categorySlug/:subSlug/:prodSlug" element={<Product />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/order-history" element={<OrderHistory />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* Grupa tras chronionych */}
-          {/* <Route element={<ProtectedRoute />}>
+    <ToastProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} >
+            <Route path="/category/:slug" element={<Category />} />
+            <Route path="/category/:categorySlug/:subSlug" element={<ProductsList />} />
+            <Route path="/category/:categorySlug/:subSlug/:prodSlug" element={<Product />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/order-history" element={<OrderHistory />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/contact" element={<Contact />} />
+            {/* Grupa tras chronionych */}
+            {/* <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
           </Route> */}
-        </Route>
-        <Route
-          path="*"
-          element={<NotFound info="Pod tym adresem nie ma żadnej strony." />}
-        />
-      </Routes>
-    </BrowserRouter>
+          </Route>
+          <Route
+            path="*"
+            element={<NotFound info="Pod tym adresem nie ma żadnej strony." />}
+          />
+        </Routes>
+      </BrowserRouter>
+    </ToastProvider>
   </StrictMode>,
 );

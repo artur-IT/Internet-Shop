@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Design tokens — CompX starter
+   Only semantic tokens are consumed by components. Raw scales live here.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Neutral scale */
+  --gray-50: #f7f8fa;
+  --gray-100: #eef0f4;
+  --gray-200: #dfe3ea;
+  --gray-300: #c6ccd6;
+  --gray-400: #9aa3b0;
+  --gray-500: #5f6875;
+  --gray-600: #4a5260;
+  --gray-700: #333a46;
+  --gray-800: #1e242c;
+  --gray-900: #12161c;
+
+  /* Brand */
+  --brand-500: #2563eb;
+  --brand-600: #1d4ed8;
+  --brand-050: #e9f0fe;
+
+  /* Surfaces */
+  --color-bg: var(--gray-50);
+  --color-surface: #ffffff;
+  --color-surface-2: var(--gray-100);
+  --color-surface-3: var(--gray-200);
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-overlay: rgb(18 22 28 / 55%);
+
+  /* Text */
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-500);
+  --color-text-inverse: #ffffff;
+
+  /* Interactive */
+  --color-accent: var(--brand-500);
+  --color-accent-hover: var(--brand-600);
+  --color-accent-text: var(--brand-600);
+  --color-accent-soft: var(--brand-050);
+  --color-on-accent: #ffffff;
+  --color-focus: var(--brand-500);
+
+  /* Status */
+  --color-danger: #b42318;
+  --color-danger-soft: #fdeceb;
+  --color-danger-border: #f3c6c2;
+  --color-success: #0d7350;
+  --color-success-soft: #e6f5ee;
+  --color-success-border: #bde3d1;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fff4e2;
+  --color-warning-border: #f0d9b0;
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --leading-tight: 1.2;
+  --leading-normal: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing — 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgb(18 22 28 / 6%);
+  --shadow-md: 0 4px 12px rgb(18 22 28 / 8%);
+  --shadow-lg: 0 16px 40px rgb(18 22 28 / 14%);
+
+  /* Motion + layout */
+  --transition: 160ms ease;
+  --container: 1200px;
+  --aside-width: 280px;
+  --header-height: 72px;
+  --tap-target: 44px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0e1116;
+  --color-surface: #161a20;
+  --color-surface-2: #1d222a;
+  --color-surface-3: #262d37;
+  --color-border: #2a313b;
+  --color-border-strong: #3a424e;
+  --color-overlay: rgb(3 5 8 / 70%);
+
+  --color-text: #e9edf3;
+  --color-text-muted: #a2abba;
+  --color-text-inverse: #0e1116;
+
+  --color-accent: #2563eb;
+  --color-accent-hover: #3b82f6;
+  --color-accent-text: #9dbcff;
+  --color-accent-soft: #1a2740;
+  --color-on-accent: #ffffff;
+  --color-focus: #9dbcff;
+
+  --color-danger: #ff9a90;
+  --color-danger-soft: #33201f;
+  --color-danger-border: #5c3330;
+  --color-success: #6fdcb0;
+  --color-success-soft: #16291f;
+  --color-success-border: #2c4c3c;
+  --color-warning: #f0c37a;
+  --color-warning-soft: #2c2317;
+  --color-warning-border: #4d3d24;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 18px 44px rgb(0 0 0 / 55%);
+}
