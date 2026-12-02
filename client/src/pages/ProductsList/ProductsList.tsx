@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom";
+import styles from "../ProductsList/ProductList.module.css"
+import { SidebarAd } from "../../components/SidebarAd/SidebarAd";
 
 type Subcategory = {
   name: string;
@@ -33,11 +35,16 @@ export default function ProductsList() {
   if (!error && !subcategory) return <p>Wczytywanie...</p>;
 
   return (
-    <div className="product_list">
-      <h1>{subcategory?.name}</h1>
-      <ul>
-        {productsList()}
-      </ul>
+    <div className={styles.productsList}>
+      <div className={styles.left}>
+        <h2>{subcategory?.name}</h2>
+        <ul>
+          {productsList()}
+        </ul>
+
+      </div>
+
+      <SidebarAd />
     </div>
   )
 }

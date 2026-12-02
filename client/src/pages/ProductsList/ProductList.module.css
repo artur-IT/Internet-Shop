@@ -1,0 +1,38 @@
+.productsList {
+  display: flex;
+  max-width: 1156px;
+  margin: 0 auto;
+  margin-top: 10px;
+}
+
+.left {
+  display: flex;
+  /* width: 70%; */
+  flex-direction: column;
+  flex: 1;
+  max-width: 800px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  color: black;
+}
+
+@media (min-width: 350px) and (max-width: 700px) {
+  .productsList {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left {
+    margin: 18px
+  }
+}

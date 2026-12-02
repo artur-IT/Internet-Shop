@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import styles from './Search.module.css';
 
 type ProductDetails = {
   id: string
@@ -23,16 +24,50 @@ export default function Search() {
   }
 
   return (
-    <div className="search">
-      <form>
-        <input type="text" placeholder="Szukaj" className="search_input" value={word} onChange={(e) => handleInput(e.target.value)} />
-      </form>
-      <div className='filtered_products' style={{ display: `${word ? 'flex' : 'none'}` }}>
-        {word ? result?.map(el =>
-          <Link to={`/category/${el.categorySlug}/${el.subCategorySlug}/${el.id}`} key={el.id} onClick={() => setWord('')}>
-            {el.name}
-          </Link>) : ""}
+    <search>
+      <div className={`container ${styles.inner}`}>
+        <div className={styles.topRow}>
+          <a className={styles.logo} href="#/" aria-label="CompX — strona główna">
+            <span className={styles.mark} aria-hidden="true">
+              C
+            </span>
+            <span className={styles.logoText}>
+              Comp<span className={styles.logoAccent}>X</span>
+            </span>
+          </a>
+
+          <div className="search">
+            <form className={styles.search}>
+              <label className="visually-hidden" htmlFor="site-search">
+                Szukaj produktów
+              </label>
+              <input
+                id="site-search"
+                name="q"
+                type="search"
+                className={styles.searchInput}
+                placeholder="Szukaj: laptop, monitor, mysz…"
+                autoComplete="off"
+                value={word}
+                onChange={(e) => handleInput(e.target.value)}
+              />
+            </form>
+            <div className={styles.filtered_products} style={{ display: `${word ? 'flex' : 'none'}` }}>
+              {word ? result?.map(el =>
+                <Link to={`/category/${el.categorySlug}/${el.subCategorySlug}/${el.id}`} key={el.id} onClick={() => setWord('')} >
+                  {el.name}
+                </Link>) : ""}
+            </div>
+          </div>
+
+          <div className={styles.utility}>
+            <p className={styles.hotline}>
+              <span className={styles.hotlineLabel}>Infolinia</span>
+              <a href="tel:+48321234567">32 123 45 67</a>
+            </p>
+          </div>
+        </div>
       </div>
-    </div>
+    </search>
   )
 }

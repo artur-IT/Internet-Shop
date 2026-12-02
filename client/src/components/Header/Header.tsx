@@ -1,9 +1,12 @@
-import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Search from '../Search/Search';
 import styles from '../ProductMenu/ProductMenu.module.css';
 import ProductMenu from '../ProductMenu/ProductMenu';
 import type { Category } from '../../types'
+import { TopNav } from '../TopNav/TopNav';
+import { PromoSlider } from '../PromoSlider/PromoSlider';
+import { promos } from '../../catalog';
+import stylesHeader from "../Header/Header.module.css"
 
 export default function Header() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -61,7 +64,7 @@ export default function Header() {
 
     return Array.from(categoryMap.values()).map(category => ({
       ...category,
-      subcategories: Array.from(new Set(category.subcategories)) // We remove duplicates using Set()
+      subcategories: Array.from(new Set(category.subcategories))
     }));
   };
 
@@ -71,16 +74,11 @@ export default function Header() {
 
   const preparedCategories = prepareCategoryData();
   return (
-    <header>
-      <div>
-        <Link to={'/cart'}>Koszyk</Link>
-        <Link to={'/login'}>Zaloguj</Link>
-        <Link to={'/contact'}>Kontakt</Link>
-        <Link to={'/about'}>O nas</Link>
-        <Link to={'/order-history'}>Historia zamówień</Link>
-      </div>
+    <header className={stylesHeader.header} >
+      <TopNav />
+      <Search />
 
-      <h1>Home</h1>
+      <PromoSlider items={promos} />
 
       <nav className={styles.menu} aria-label="Menu główne">
         <input type="checkbox" id="nav-toggle" className={styles.menu__toggle} />
@@ -103,7 +101,7 @@ export default function Header() {
               subcatLink={category.subcategories}
             />
           ))}
-          <Search />
+
         </ul>
       </nav>
     </header>
