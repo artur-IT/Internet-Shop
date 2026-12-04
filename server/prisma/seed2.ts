@@ -17,6 +17,7 @@ export const categories = [
             price: 2899.0,
             stock: 14,
             stockStatus: 'in_stock',
+            icon: 'laptop',
             description:
               'Uniwersalny laptop do pracy, nauki i rozrywki z ekranem IPS 15,6 cala.',
           },
@@ -28,6 +29,7 @@ export const categories = [
             price: 3499.0,
             stock: 9,
             stockStatus: 'in_stock',
+            icon: 'laptop',
             description:
               'Laptop z dużym ekranem 16 cali i szybkim dyskiem SSD 1 TB.',
           },
@@ -39,6 +41,7 @@ export const categories = [
             price: 4799.0,
             stock: 6,
             stockStatus: 'low_stock',
+            icon: 'laptop',
             description:
               'Laptop gamingowy z ekranem 144 Hz i dedykowaną kartą graficzną NVIDIA RTX 4050.',
           },
@@ -50,6 +53,7 @@ export const categories = [
             price: 5499.0,
             stock: 4,
             stockStatus: 'low_stock',
+            icon: 'laptop',
             description:
               'Lekki ultrabook z procesorem Apple M3, ekranem Liquid Retina i długim czasem pracy.',
           },
@@ -61,6 +65,7 @@ export const categories = [
             price: 8999.0,
             stock: 3,
             stockStatus: 'low_stock',
+            icon: 'laptop',
             description:
               'Premiumowy laptop do pracy kreatywnej z ekranem OLED i dużą pamięcią RAM.',
           },

@@ -2,6 +2,7 @@
 import Header from "../../components/Header/Header"
 import Footer from '../../components/Footer/Footer';
 import { Outlet, useLocation } from 'react-router-dom'
+import style from '../Home/Home.module.css'
 
 export default function Home() {
   const location = useLocation()
@@ -10,10 +11,10 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main className={style.main}>
         {isHome ? <p>Witaj na stronie sklepu komputerowego</p> : ""}
         <Outlet />  {/* render routing child from main.tsx */}
-      </main>
+      </main >
       <Footer />
     </>
   );

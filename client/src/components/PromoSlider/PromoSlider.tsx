@@ -12,7 +12,7 @@ type PromoSliderProps = {
 
 /** Keeps inactive slides out of the tab order and the a11y tree. */
 const hiddenProps = (isActive: boolean) =>
-  isActive ? {} : ({ inert: '', 'aria-hidden': true } as unknown as HTMLAttributes<HTMLElement>);
+  isActive ? {} : ({ inert: false, 'aria-hidden': true } as unknown as HTMLAttributes<HTMLElement>);
 
 export function PromoSlider({ items, interval = 6000 }: PromoSliderProps) {
   const [index, setIndex] = useState(0);
