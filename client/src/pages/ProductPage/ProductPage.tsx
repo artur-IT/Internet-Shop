@@ -26,6 +26,7 @@ type ProductDetails = {
   price: number;
   stock: number;
   stockStatus: string;
+  icon: string;
   description: string;
   sku: string;
 };
@@ -74,7 +75,7 @@ export default function ProductPage() {
       <div className={styles.top}>
         <section className={styles.gallery} aria-label="Zdjęcia produktu">
           <div className={styles.stage}>
-            {/* <ProductGlyph icon={product.icon} size={168} /> */}
+            <ProductGlyph icon={product.icon} size={168} />
             <p className={styles.stageCaption}>Widok {thumb + 1} z 3</p>
           </div>
 
@@ -88,7 +89,7 @@ export default function ProductPage() {
                 aria-label={`Pokaż widok ${index + 1}`}
                 aria-pressed={thumb === index}
               >
-                {/* <ProductGlyph icon={product.icon} size={40} /> */}
+                <ProductGlyph icon={product.icon} size={40} />
               </button>
             ))}
           </div>
@@ -129,7 +130,7 @@ export default function ProductPage() {
             >
               Dodaj do koszyka
             </Button>
-            <ButtonLink href="#/koszyk" variant="secondary" block>
+            <ButtonLink href="/cart" variant="secondary" block>
               Przejdź do koszyka
             </ButtonLink>
           </div>
@@ -188,7 +189,7 @@ export default function ProductPage() {
       >
         <div className={styles.modalRow}>
           <div className={styles.modalThumb} aria-hidden="true">
-            {/* <ProductGlyph icon={product.icon} size={44} /> */}
+            <ProductGlyph icon={product.icon} size={44} />
           </div>
           <div className={styles.modalInfo}>
             <p className={styles.modalPrice}>{formatPrice(product.price)}</p>
