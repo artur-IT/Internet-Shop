@@ -1,11 +1,22 @@
 import { useEffect, useState } from "react";
 import type { CartItem as CartTypes } from '../../types'
 import CartItem from "../../components/CartItem/CartItem";
+import { PageHeader } from "../../components/PageHeader/PageHeader";
+import styles from "../Cart/Cart.module.css"
+import { EmptyState } from "../../components/EmptyState/EmptyState";
+import { CartIcon } from "../../components/Icons";
+import { Button, ButtonLink } from "../../components/Button/Button";
+import { useToast } from "../../components/Toast/ToastProvider";
+import { formatPrice } from '../../catalog';
 
 export default function Cart() {
   const [cart, setCart] = useState<CartTypes[]>()
   const [summary, setSummary] = useState<number>(0)
   const [error, setError] = useState(false)
+
+  const { push } = useToast();
+  const [code, setCode] = useState('');
+  const [applied, setApplied] = useState(false);
 
   const calculateSum = () => {
     const result = cart?.reduce((accu, currenValue) => accu + currenValue.totalPrice, 0)
@@ -46,6 +57,22 @@ export default function Cart() {
       .catch((err) => console.log("Błąd zapisu do pliku historii zamówień ", err))
   }
 
+  const applyCode = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (code.trim().toUpperCase() === 'COMPX15') {
+      setApplied(true);
+      push('Kod COMPX15 zastosowany — 5% zniżki.', 'success');
+    } else {
+      push('Ten kod nie jest aktywny. Sprawdź pisownię.', 'error');
+    }
+  };
+
+  const removeItem = (id: string) => {
+    setCart((current) => current?.filter((item) => item.productId !== id));
+    push("Produkt usunięty z koszyka.", "info");
+    calculateSum()
+  }
+
   useEffect(() => {
     fetch('http://localhost:3001/api/cart')
       .then((res) => {
@@ -68,26 +95,129 @@ export default function Cart() {
       });
   }, [])
 
+  useEffect(() => {
+    calculateSum();
+  }, [cart]);
+
   if (error) return <p>Nie ma produktów w koszyku. </p>;
   if (!error && !cart) return <p>Wczytywanie...</p>;
 
+  if (cart?.length === 0) {
+    return (
+      <div className={styles.page}>
+        <PageHeader crumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Koszyk' }]} />
+        <EmptyState
+          icon={<CartIcon size={24} />}
+          title="Twój koszyk jest pusty"
+          description="Dodaj produkty z kategorii lub wróć do promocji. Koszyk zapamięta je do następnej wizyty."
+          action={<ButtonLink href="#/kategoria/komputery">Przejdź do sklepu</ButtonLink>}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div>
-      <h1>Koszyk</h1>
-      {cart?.map((el: CartTypes, index: number) => {
-        return (
-          <CartItem
-            key={index}
-            index={index}
-            name={el.productName}
-            price={el.price}
-            quantity={el.quantity}
-            totalPrice={el.totalPrice}
-            calculateProductPrice={calculateProductPrice} />
-        )
-      }
-      )}
-      <p>Razem: {summary} zł</p>
+    <div className={styles.page}>
+      <PageHeader
+        crumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Koszyk' }]}
+      />
+
+      <div className={styles.layout}>
+        <section className={styles.list} aria-labelledby="cart-list-title">
+          <h2 className="visually-hidden" id="cart-list-title">
+            Produkty w koszyku
+          </h2>
+
+          {cart?.map((el: CartTypes, index: number) => {
+            return (
+              <CartItem
+                key={index}
+                index={index}
+                name={el.productName}
+                productId={el.productId}
+                price={el.price}
+                quantity={el.quantity}
+                totalPrice={el.totalPrice}
+                calculateProductPrice={calculateProductPrice}
+                onRemove={removeItem} />
+            )
+          }
+          )}
+
+          <div className={styles.listFooter}>
+            <a className={styles.backLink} href="/">
+              ← Kontynuuj zakupy
+            </a>
+            <p className={styles.taxNote}>Faktura VAT dostępna po zalogowaniu.</p>
+          </div>
+        </section>
+
+        <aside className={styles.summary} aria-labelledby="summary-title">
+          <h2 className={styles.summaryTitle} id="summary-title">
+            Podsumowanie
+          </h2>
+
+          <dl className={styles.summaryList}>
+            <div>
+              <dt>Wartość produktów</dt>
+              <dd>{formatPrice(summary)}</dd>
+            </div>
+            <div>
+              <dt>Dostawa</dt>
+              {/* <dd>{shipping === 0 ? '0 zł' : formatPrice(shipping)}</dd> */}
+            </div>
+            {applied && (
+              <div className={styles.discount}>
+                <dt>Kod COMPX15</dt>
+                {/* <dd>-{formatPrice(discount)}</dd> */}
+              </div>
+            )}
+            <div className={styles.summaryTotal}>
+              <dt>Do zapłaty</dt>
+              {/* <dd>{formatPrice(total)}</dd> */}
+            </div>
+          </dl>
+
+          {/* {missing > 0 && (
+            <p className={styles.shippingHint}>
+              Dodaj produkty za <strong>{formatPrice(missing)}</strong>, aby otrzymać darmową dostawę.
+            </p>
+          )} */}
+
+          <form className={styles.promo} onSubmit={applyCode}>
+            <label className={styles.promoLabel} htmlFor="promo-code">
+              Kod rabatowy
+            </label>
+            <div className={styles.promoRow}>
+              <input
+                id="promo-code"
+                className={styles.promoInput}
+                name="code"
+                placeholder="np. COMPX15"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                autoComplete="off"
+              />
+              <Button type="submit" variant="secondary" size="sm">
+                Zastosuj
+              </Button>
+            </div>
+          </form>
+
+          <Button block onClick={() => push('Przejście do płatności (demo).', 'info')}>
+            Przejdź do kasy
+          </Button>
+
+          <ul className={styles.methods} aria-label="Dostępne metody płatności">
+            <li>BLIK</li>
+            <li>Przelew</li>
+            <li>Karta</li>
+            <li>Ratunki 0%</li>
+          </ul>
+        </aside>
+
+      </div>
+
       <button disabled={summary ? false : true} onClick={saveOrder}>Zapłać</button>
     </div>
   );
