@@ -11,7 +11,6 @@ import Cart from './pages/Cart/Cart.tsx';
 import Category from './components/Category/Category.tsx';
 import About from './pages/About/About.tsx'
 import ProductsList from './pages/ProductsList/ProductsList.tsx';
-// import Product from './pages/Product/Product.tsx';
 import OrderHistory from './pages/OrderHistory/OrderHistory.tsx';
 import { ToastProvider } from './components/Toast/ToastProvider.tsx';
 import ProductPage from './pages/ProductPage/ProductPage.tsx';
@@ -29,7 +28,6 @@ createRoot(rootElement).render(
           <Route path="/" element={<Home />} >
             <Route path="/category/:slug" element={<Category />} />
             <Route path="/category/:categorySlug/:subSlug" element={<ProductsList />} />
-            {/* <Route path="/category/:categorySlug/:subSlug/:prodSlug" element={<Product />} /> */}
             <Route path="/category/:categorySlug/:subSlug/:prodSlug" element={<ProductPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/cart" element={<Cart />} />

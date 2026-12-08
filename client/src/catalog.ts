@@ -15,11 +15,11 @@ export type Product = {
   icon: 'laptop' | 'monitor' | 'console' | 'keyboard' | 'headset' | 'mouse';
 };
 
-export const categories: { id: CategoryId; label: string }[] = [
-  { id: 'komputery', label: 'Komputery' },
-  { id: 'monitory', label: 'Monitory' },
-  { id: 'gry', label: 'Gry' },
-  { id: 'akcesoria', label: 'Akcesoria' },
+export const categories: {id: CategoryId; label: string}[] = [
+  {id: 'komputery', label: 'Komputery'},
+  {id: 'monitory', label: 'Monitory'},
+  {id: 'gry', label: 'Gry'},
+  {id: 'akcesoria', label: 'Akcesoria'},
 ];
 
 export const products: Product[] = [
@@ -145,7 +145,7 @@ export const products: Product[] = [
   },
 ];
 
-export const promos = products.filter((p) => p.oldPrice).slice(0, 4);
+export const promos = products.filter(p => p.oldPrice).slice(0, 4);
 
 export const formatPrice = (value: number) =>
   new Intl.NumberFormat('pl-PL', {
@@ -154,4 +154,5 @@ export const formatPrice = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
-export const findProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const findProduct = (slug: string) =>
+  products.find(p => p.slug === slug);
