@@ -6,13 +6,14 @@ type Props = {
   index: number,
   name: string,
   price: number,
+  productId: string,
   quantity: number,
   totalPrice: number,
   onRemove: (id: string) => void
   calculateProductPrice: (a: number, b: number) => void
 }
 
-export default function CartItem({ index, name, price, quantity, totalPrice, calculateProductPrice, onRemove }: Props) {
+export default function CartItem({ index, name, price, quantity, productId, totalPrice, calculateProductPrice, onRemove }: Props) {
 
   const handlePrice = (value: number) => {
     const newQuantity = Number(value)
@@ -67,6 +68,7 @@ export default function CartItem({ index, name, price, quantity, totalPrice, cal
             className={styles.step}
             onClick={() => handlePrice(quantity + 1)}
             aria-label={`Zwiększ ilość: ${name}`}
+            disabled={quantity > 9}
           >
             +
           </button>
@@ -78,7 +80,7 @@ export default function CartItem({ index, name, price, quantity, totalPrice, cal
       <button
         type="button"
         className={styles.remove}
-        onClick={() => onRemove(String(index))}
+        onClick={() => onRemove(productId)}
         aria-label={`Usuń z koszyka: ${name}`}
       >
         <CloseIcon size={16} />

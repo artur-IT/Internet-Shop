@@ -67,13 +67,11 @@ export default function Cart() {
     }
   };
 
-  const removeItem = useCallback(
-    (id: string) => {
-      setCart((current) => current?.filter((item) => item.productId !== id));
-      push("Produkt usunięty z koszyka.", "info");
-    },
-    [push],
-  );
+  const removeItem = (id: string) => {
+    setCart((current) => current?.filter((item) => item.productId !== id));
+    push("Produkt usunięty z koszyka.", "info");
+    calculateSum()
+  }
 
   useEffect(() => {
     fetch('http://localhost:3001/api/cart')
@@ -96,6 +94,10 @@ export default function Cart() {
         console.log(err);
       });
   }, [])
+
+  useEffect(() => {
+    calculateSum();
+  }, [cart]);
 
   if (error) return <p>Nie ma produktów w koszyku. </p>;
   if (!error && !cart) return <p>Wczytywanie...</p>;
@@ -132,6 +134,7 @@ export default function Cart() {
                 key={index}
                 index={index}
                 name={el.productName}
+                productId={el.productId}
                 price={el.price}
                 quantity={el.quantity}
                 totalPrice={el.totalPrice}
@@ -215,7 +218,6 @@ export default function Cart() {
 
       </div>
 
-      <p>Razem: {summary} zł</p>
       <button disabled={summary ? false : true} onClick={saveOrder}>Zapłać</button>
     </div>
   );
