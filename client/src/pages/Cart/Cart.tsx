@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { CartItem as CartTypes } from '../../types'
 import CartItem from "../../components/CartItem/CartItem";
 import { PageHeader } from "../../components/PageHeader/PageHeader";
@@ -57,7 +57,7 @@ export default function Cart() {
       .catch((err) => console.log("Błąd zapisu do pliku historii zamówień ", err))
   }
 
-  const applyCode = (event: SubmitEvent) => {
+  const applyCode = (event: React.FormEvent) => {
     event.preventDefault();
     if (code.trim().toUpperCase() === 'COMPX15') {
       setApplied(true);
