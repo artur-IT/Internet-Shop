@@ -1,6 +1,7 @@
 import styles from "../../pages/Cart/Cart.module.css"
 import { CloseIcon, ProductGlyph } from "../Icons"
 import { formatPrice } from '../../catalog';
+import { useCart } from '../../context/CartContext';
 
 type Props = {
   index: number,
@@ -13,7 +14,7 @@ type Props = {
   calculateProductPrice: (a: number, b: number) => void
 }
 
-export default function CartItem({ index, name, price, quantity, productId, totalPrice, calculateProductPrice, onRemove }: Props) {
+export default function CartItem({ index, name, price, quantity, productId, calculateProductPrice, onRemove }: Props) {
 
   const handlePrice = (value: number) => {
     const newQuantity = Number(value)

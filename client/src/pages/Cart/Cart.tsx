@@ -35,7 +35,7 @@ export default function Cart() {
     calculateSum()
   }
 
-  const saveOrder = async () => {
+  const saveOrdertoFile = async () => {
     let finallyCart: {}[] = []
     cart?.forEach(el => el.quantity !== 0 ? finallyCart.push(el) : null)
 
@@ -218,7 +218,7 @@ export default function Cart() {
 
       </div>
 
-      <button disabled={summary ? false : true} onClick={saveOrder}>Zapłać</button>
+      <button disabled={summary ? false : true} onClick={saveOrdertoFile}>Zapłać</button>
     </div>
   );
 }
