@@ -6,13 +6,11 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 
 export function TopNav() {
-  const cartCount = 2
   const path = useRoute();
   const { cartCounter } = useCart()
-  console.log(cartCounter());
 
   const links = [
-    { to: '/cart', label: 'Koszyk', icon: <CartIcon size={18} />, count: cartCounter() },
+    { to: '/cart', label: 'Koszyk', icon: <CartIcon size={18} />, count: cartCounter },
     { to: '/login', label: 'Zaloguj', icon: <UserIcon size={18} /> },
     { to: '/order-history', label: 'Historia zamówień', icon: <OrdersIcon size={18} /> },
   ];

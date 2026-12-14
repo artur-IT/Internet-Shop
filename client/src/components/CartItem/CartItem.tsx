@@ -1,7 +1,6 @@
 import styles from "../../pages/Cart/Cart.module.css"
 import { CloseIcon, ProductGlyph } from "../Icons"
 import { formatPrice } from '../../catalog';
-import { useCart } from '../../context/CartContext';
 
 type Props = {
   index: number,

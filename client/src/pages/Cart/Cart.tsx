@@ -8,53 +8,58 @@ import { CartIcon } from "../../components/Icons";
 import { Button, ButtonLink } from "../../components/Button/Button";
 import { useToast } from "../../components/Toast/ToastProvider";
 import { formatPrice } from '../../catalog';
+import { useCart } from '../../context/CartContext';
 
 export default function Cart() {
-  const [cart, setCart] = useState<CartTypes[]>()
+  const { myCart, dispatch } = useCart()
   const [summary, setSummary] = useState<number>(0)
-  const [error, setError] = useState(false)
 
   const { push } = useToast();
   const [code, setCode] = useState('');
   const [applied, setApplied] = useState(false);
 
   const calculateSum = () => {
-    const result = cart?.reduce((accu, currenValue) => accu + currenValue.totalPrice, 0)
+    const result = myCart?.reduce((accu, currenValue) => accu + currenValue.totalPrice, 0)
     setSummary(Number(result))
   }
 
   const calculateProductPrice = (newQuantity: number, position: number) => {
-    const temp = cart
+    const temp = myCart
     temp?.forEach((el: CartTypes, index: number) => {
       if (index === position) {
         el.quantity = newQuantity;
         el.totalPrice = el.price * el.quantity;
       }
     })
-    setCart(temp)
     calculateSum()
   }
 
-  const saveOrdertoFile = async () => {
-    let finallyCart: {}[] = []
-    cart?.forEach(el => el.quantity !== 0 ? finallyCart.push(el) : null)
+  // const saveOrdertoFile = async () => {
+  //   let finallyCart: {}[] = []
+  //   cart?.forEach(el => el.quantity !== 0 ? finallyCart.push(el) : null)
 
-    await fetch('http://localhost:3001/api/orders', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        cart: finallyCart,
-        cartValue: summary,
-        orderDate: new Date().toLocaleString("pl-PL")
-      })
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Order not saved!");
-        return res.json();
-      })
-      .catch((err) => console.log("Błąd zapisu do pliku historii zamówień ", err))
+  //   await fetch('http://localhost:3001/api/orders', {
+  //     method: 'POST',
+  //     headers: {
+  //       'Content-Type': 'application/json',
+  //     },
+  //     body: JSON.stringify({
+  //       cart: finallyCart,
+  //       cartValue: summary,
+  //       orderDate: new Date().toLocaleString("pl-PL")
+  //     })
+  //   })
+  //     .then((res) => {
+  //       if (!res.ok) throw new Error("Order not saved!");
+  //       return res.json();
+  //     })
+  //     .catch((err) => console.log("Błąd zapisu do pliku historii zamówień ", err))
+  // }
+
+  const saveCartLocalStorage = () => {
+    let finallyCart: {}[] = []
+    myCart?.forEach(el => el.quantity !== 0 ? finallyCart.push(el) : null)
+    localStorage.setItem("cart", JSON.stringify(finallyCart))
   }
 
   const applyCode = (event: React.FormEvent) => {
@@ -68,41 +73,16 @@ export default function Cart() {
   };
 
   const removeItem = (id: string) => {
-    setCart((current) => current?.filter((item) => item.productId !== id));
+    dispatch({ type: 'REMOVE_ITEM', payload: id })
     push("Produkt usunięty z koszyka.", "info");
     calculateSum()
   }
 
   useEffect(() => {
-    fetch('http://localhost:3001/api/cart')
-      .then((res) => {
-        if (!res.ok) throw new Error("Cart is empty");
-        return res.json();
-      })
-      .then(data => {
-        let sum = 0
-        data?.forEach((el: CartTypes) => {
-          el.totalPrice = el.price * el.quantity;
-          sum += el.totalPrice
-          return el
-        })
-        setSummary(sum)
-        setCart(data);
-      })
-      .catch((err) => {
-        setError(true);
-        console.log(err);
-      });
-  }, [])
+    if (myCart) calculateSum();
+  }, [myCart]);
 
-  useEffect(() => {
-    calculateSum();
-  }, [cart]);
-
-  if (error) return <p>Nie ma produktów w koszyku. </p>;
-  if (!error && !cart) return <p>Wczytywanie...</p>;
-
-  if (cart?.length === 0) {
+  if (myCart?.length === 0 || typeof myCart === 'undefined') {
     return (
       <div className={styles.page}>
         <PageHeader crumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Koszyk' }]} />
@@ -110,7 +90,7 @@ export default function Cart() {
           icon={<CartIcon size={24} />}
           title="Twój koszyk jest pusty"
           description="Dodaj produkty z kategorii lub wróć do promocji. Koszyk zapamięta je do następnej wizyty."
-          action={<ButtonLink href="#/kategoria/komputery">Przejdź do sklepu</ButtonLink>}
+          action={<ButtonLink href="/">Przejdź do sklepu</ButtonLink>}
         />
       </div>
     );
@@ -128,7 +108,7 @@ export default function Cart() {
             Produkty w koszyku
           </h2>
 
-          {cart?.map((el: CartTypes, index: number) => {
+          {myCart?.map((el: CartTypes, index: number) => {
             return (
               <CartItem
                 key={index}
@@ -218,7 +198,7 @@ export default function Cart() {
 
       </div>
 
-      <button disabled={summary ? false : true} onClick={saveOrdertoFile}>Zapłać</button>
+      <button disabled={summary ? false : true} onClick={saveCartLocalStorage}>Zapłać</button>
     </div>
   );
 }
