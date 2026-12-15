@@ -7,6 +7,8 @@ import { formatPrice } from '../../catalog';
 import styles from './ProductPage.module.css';
 import { useParams } from 'react-router-dom';
 import NotFound from '../../components/NotFound';
+import { useCart } from '../../context/CartContext';
+import type { CartItem } from '../../types';
 
 const specs = [
   ['Procesor', 'AMD Ryzen 5 7530U'],
@@ -17,31 +19,26 @@ const specs = [
   ['Gwarancja', '24 miesiące (producent)'],
 ];
 
-type ProductDetails = {
-  id: string;
-  name: string;
-  brand: string;
-  price: number;
-  stock: number;
-  stockStatus: string;
-  icon: string;
-  description: string;
-  sku: string;
-};
-
 export default function ProductPage() {
+  const { dispatch } = useCart()
   const { categorySlug, prodSlug, subSlug } = useParams();
   const [error, setError] = useState(false);
-  const [product, setProduct] = useState<ProductDetails | null>(null);
+  const [product, setProduct] = useState<CartItem | null>(null);
 
   const [quantity, setQuantity] = useState(1);
-  const [modalOpen, setModalOpen] = useState(false);
   const [thumb, setThumb] = useState(0);
 
-
   const confirmAdd = () => {
-    setModalOpen(false);
-    setQuantity(1);
+    console.log(product);
+    const productToCart = {
+      productId: product?.id,
+      slug: product?.slug,
+      productName: product?.name,
+      price: product?.price,
+      quantity: quantity,
+      totalPrice: () => { return quantity * product?.price }
+    }
+    dispatch({ type: 'ADD_ITEM', payload: productToCart })
   };
 
   useEffect(() => {
@@ -50,7 +47,7 @@ export default function ProductPage() {
         if (!res.ok) throw new Error("Product not found");
         return res.json();
       })
-      .then((data: ProductDetails) => setProduct(data))
+      .then((data: CartItem) => setProduct(data))
       .catch((err) => {
         setError(true);
         console.log(err);
@@ -111,7 +108,6 @@ export default function ProductPage() {
 
           <div className={styles.priceBox}>
             <span className={styles.price}>{formatPrice(product.price)}</span>
-
             <span className={styles.vat}>cena z VAT</span>
           </div>
 
@@ -120,9 +116,27 @@ export default function ProductPage() {
             W magazynie · wysyłka dziś do 15:00
           </p>
 
+          <div className={styles.qty}>
+            <label className={styles.qtyLabel} htmlFor="modal-qty">
+              Ilość
+            </label>
+            <select
+              id="modal-qty"
+              className={styles.qtySelect}
+              value={quantity}
+              onChange={(e) => setQuantity(Number(e.target.value))}
+            >
+              {[1, 2, 3, 4, 5].map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <div className={styles.actions}>
             <Button
-              onClick={() => setModalOpen(true)}
+              onClick={() => confirmAdd()}
               icon={<CartIcon size={18} />}
               block
             >
@@ -138,7 +152,6 @@ export default function ProductPage() {
             <li>Zwrot do 30 dni bez podania przyczyny</li>
             <li>Gwarancja 24 miesiące</li>
           </ul>
-
 
         </section> <section className={styles.panel} aria-labelledby="desc-title">
           <h2 className={styles.panelTitle} id="desc-title">
@@ -167,51 +180,7 @@ export default function ProductPage() {
             </tbody>
           </table>
         </section>
-
-
       </div>
-
-      <Modal
-        open={modalOpen}
-        title="Dodaj do koszyka"
-        description={product.name}
-        onClose={() => setModalOpen(false)}
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setModalOpen(false)}>
-              Anuluj
-            </Button>
-            <Button onClick={confirmAdd}>Dodaj do koszyka</Button>
-          </>
-        }
-      >
-        <div className={styles.modalRow}>
-          <div className={styles.modalThumb} aria-hidden="true">
-            <ProductGlyph icon={product.icon} size={44} />
-          </div>
-          <div className={styles.modalInfo}>
-            <p className={styles.modalPrice}>{formatPrice(product.price)}</p>
-            <p className={styles.modalStock}>Dostępny · wysyłka w 24 h</p>
-          </div>
-          <div className={styles.qty}>
-            <label className={styles.qtyLabel} htmlFor="modal-qty">
-              Ilość
-            </label>
-            <select
-              id="modal-qty"
-              className={styles.qtySelect}
-              value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
-            >
-              {[1, 2, 3, 4, 5].map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </Modal>
     </div>
   );
 }

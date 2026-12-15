@@ -13,6 +13,7 @@ type CartAction =
   | { type: 'UPDATE_QUANTITY'; payload: { id: string; quantity: number } };
 
 const cartReducer = (state: CartItem[], action: CartAction): CartItem[] => {
+  console.log(state, action);
   switch (action.type) {
     case 'ADD_ITEM':
       return [...state, action.payload];
