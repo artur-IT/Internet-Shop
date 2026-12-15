@@ -46,25 +46,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
   const loadCartFromLocalStorage = () => {
     try {
       const savedCart = localStorage.getItem('cart');
-      if (savedCart) {
-        return JSON.parse(savedCart);
-      } else {
-        fetch('http://localhost:3001/api/cart')
-          .then((res) => {
-            if (!res.ok) throw new Error("Cart is empty");
-            return res.json();
-          })
-          .then(data => {
-            localStorage.setItem('cart', JSON.stringify(data));
-            return data
-          })
-      }
+      if (savedCart && savedCart.length !== 0) return JSON.parse(savedCart);
     } catch (error) {
       console.error('Error loading cart from localStorage:', error);
     }
   };
 
   const [myCart, dispatch] = useReducer(cartReducer, loadCartFromLocalStorage());
+
   let cartCounter = myCart?.length
 
   useEffect(() => {

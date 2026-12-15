@@ -19,13 +19,13 @@ export default function Cart() {
   const [applied, setApplied] = useState(false);
 
   const calculateSum = () => {
-    const result = myCart?.reduce((accu, currenValue) => accu + currenValue.totalPrice, 0)
+    myCart.forEach(el => el.totalPrice = el.quantity * el.price)
+    const result = myCart.reduce((accu, currenValue) => accu + currenValue.totalPrice, 0)
     setSummary(Number(result))
   }
 
   const calculateProductPrice = (newQuantity: number, position: number) => {
-    const temp = myCart
-    temp?.forEach((el: CartTypes, index: number) => {
+    myCart?.forEach((el: CartTypes, index: number) => {
       if (index === position) {
         el.quantity = newQuantity;
         el.totalPrice = el.price * el.quantity;
@@ -76,6 +76,19 @@ export default function Cart() {
     dispatch({ type: 'REMOVE_ITEM', payload: id })
     push("Produkt usunięty z koszyka.", "info");
     calculateSum()
+  }
+
+  const savedCart = localStorage.getItem('cart')
+  if (savedCart === "[]" || savedCart == undefined) {
+    fetch('http://localhost:3001/api/cart')
+      .then((res) => {
+        if (!res.ok) throw new Error("Cart is empty");
+        return res.json();
+      })
+      .then(data => {
+        localStorage.setItem('cart', JSON.stringify(data));
+        return data
+      })
   }
 
   useEffect(() => {
