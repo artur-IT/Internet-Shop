@@ -79,7 +79,7 @@ export default function Cart() {
   }
 
   const savedCart = localStorage.getItem('cart')
-  if (savedCart === "[]" || savedCart == undefined) {
+  if (savedCart === "[]" || savedCart == 'undefined') {
     fetch('http://localhost:3001/api/cart')
       .then((res) => {
         if (!res.ok) throw new Error("Cart is empty");
