@@ -63,6 +63,12 @@ export default function Cart() {
     calculateSum();
   };
 
+  const clearCart = () => {
+    dispatch({type: 'CLEAR_CART', payload: ''});
+    localStorage.removeItem('cart');
+    push('Koszyk został wyczyszczony.', 'info');
+  };
+
   const savedCart = localStorage.getItem('cart');
   if (savedCart === '[]' || savedCart == 'undefined') {
     fetch('http://localhost:3001/api/cart')
@@ -104,7 +110,12 @@ export default function Cart() {
 
       <div className={styles.layout}>
         <section className={styles.list} aria-labelledby="cart-list-title">
-          <h2 id="cart-list-title">Koszyk</h2>
+          <div className={styles.clearCart}>
+            <h2 id="cart-list-title">Koszyk</h2>
+            <Button variant="danger" onClick={clearCart}>
+              Wyczyść
+            </Button>
+          </div>
 
           {myCart?.map((el: CartTypes, index: number) => {
             return (
