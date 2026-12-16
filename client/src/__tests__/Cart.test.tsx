@@ -1,29 +1,54 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import {describe, it, expect, vi} from 'vitest';
+import userEvent from '@testing-library/user-event';
+import {render, screen, waitFor} from '@testing-library/react';
 import Cart from '../pages/Cart/Cart.tsx';
-import { MemoryRouter } from 'react-router-dom';
+import {MemoryRouter} from 'react-router-dom';
+import {CartProvider} from '../context/CartContext';
 
 describe('Cart', () => {
-  it('renders component with products', async () => {
-    render(<Cart />);
-    expect(await screen.findByText(/Koszyk/i)).toBeDefined();
+  beforeEach(() => {
+    vi.spyOn(window.localStorage.__proto__, 'getItem').mockReturnValue(
+      JSON.stringify([
+        {
+          id: 'prd_c7d2e9b5',
+          name: "Baldur's Gate 3 | PC | Steam",
+          price: 239,
+          icon: 'default',
+          quantity: 2,
+          totalPrice: 478,
+        },
+      ]),
+    );
   });
 
-  // it('click on "Zapłać" Button should call fn()', async () => {
-  //   const mockFetch = vi.fn();
-  //   window.fetch = mockFetch;
+  it('renders component with product in Cart', async () => {
+    render(
+      <MemoryRouter>
+        <CartProvider>
+          <Cart />
+        </CartProvider>
+      </MemoryRouter>,
+    );
 
-  //   mockFetch.mockResolvedValue({
-  //     ok: true,
-  //     json: vi.fn().mockResolvedValue({}),
-  //   });
+    expect(
+      await screen.findByText(/Baldur's Gate 3 | PC | Steam/i),
+    ).toBeDefined();
+  });
 
-  //   render(<MemoryRouter><Cart /></MemoryRouter>);
-  //   await screen.findByText(/Razem:/i);
+  it('click on "Przejdź do kasy" Button should be clickable', async () => {
+    render(
+      <MemoryRouter>
+        <CartProvider>
+          <Cart />
+        </CartProvider>
+      </MemoryRouter>,
+    );
 
-  //   const button = await screen.findByRole('button', { name: /Zapłać/i });
-  //   button.click();
+    const buyButton = await screen.findByRole('button', {
+      name: /Przejdź do kasy/i,
+    });
 
-  //   expect(mockFetch).toHaveBeenCalled();
-  // });
+    expect(buyButton).toBeDefined();
+    await userEvent.click(buyButton);
+  });
 });

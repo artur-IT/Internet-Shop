@@ -104,9 +104,7 @@ export default function Cart() {
 
       <div className={styles.layout}>
         <section className={styles.list} aria-labelledby="cart-list-title">
-          <h2 className="visually-hidden" id="cart-list-title">
-            Produkty w koszyku
-          </h2>
+          <h2 id="cart-list-title">Koszyk</h2>
 
           {myCart?.map((el: CartTypes, index: number) => {
             return (
