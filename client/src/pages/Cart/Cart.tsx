@@ -17,6 +17,10 @@ export default function Cart() {
   const [code, setCode] = useState('');
   const [applied, setApplied] = useState(false);
 
+  const discountPercent = 0.05;
+  const discount = summary - summary * discountPercent;
+  const freeShipping = 500;
+
   const calculateSum = () => {
     myCart.forEach(el => (el.totalPrice = el.quantity * el.price));
     const result = myCart.reduce(
@@ -35,6 +39,8 @@ export default function Cart() {
     });
     calculateSum();
   };
+
+  const shipping = summary >= freeShipping ? 0 : 15;
 
   // const saveOrdertoFile = async () => {
   //   let finallyCart: {}[] = []
@@ -158,30 +164,27 @@ export default function Cart() {
 
           <dl className={styles.summaryList}>
             <div>
-              <dt>Wartość produktów</dt>
-              <dd>{summary} zł</dd>
-            </div>
-            <div>
               <dt>Dostawa</dt>
-              {/* <dd>{shipping === 0 ? '0 zł' : (shipping)}</dd> */}
+              <dd>{shipping === 0 ? 0 : shipping} zł</dd>
             </div>
             {applied && (
               <div className={styles.discount}>
                 <dt>Kod COMPX15</dt>
-                {/* <dd>-{(discount)}</dd> */}
+                <dd>-{summary * discountPercent} zł</dd>
               </div>
             )}
             <div className={styles.summaryTotal}>
               <dt>Do zapłaty</dt>
-              {/* <dd>{(total)}</dd> */}
+              <dd>{applied ? discount : summary} zł</dd>
             </div>
           </dl>
 
-          {/* {missing > 0 && (
+          {freeShipping > summary && (
             <p className={styles.shippingHint}>
-              Dodaj produkty za <strong>{(missing)}</strong>, aby otrzymać darmową dostawę.
+              Dodaj produkty za <strong>{freeShipping - summary}</strong> zł,
+              aby otrzymać darmową dostawę.
             </p>
-          )} */}
+          )}
 
           <form className={styles.promo} onSubmit={applyCode}>
             <label className={styles.promoLabel} htmlFor="promo-code">
@@ -205,10 +208,18 @@ export default function Cart() {
 
           <Button
             block
-            onClick={() => push('Przejście do płatności (demo).', 'info')}
+            onClick={() =>
+              push('Przejście do płatności (nie zaimplementowano).', 'info')
+            }
           >
             Przejdź do kasy
           </Button>
+          <button
+            disabled={summary ? false : true}
+            onClick={saveCartLocalStorage}
+          >
+            Zapłać
+          </button>
 
           <ul className={styles.methods} aria-label="Dostępne metody płatności">
             <li>BLIK</li>
@@ -218,10 +229,6 @@ export default function Cart() {
           </ul>
         </aside>
       </div>
-
-      <button disabled={summary ? false : true} onClick={saveCartLocalStorage}>
-        Zapłać
-      </button>
     </div>
   );
 }

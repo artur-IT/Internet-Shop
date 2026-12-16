@@ -1,6 +1,5 @@
 import {useEffect, useState} from 'react';
 import {Button, ButtonLink} from '../../components/Button/Button';
-import {Modal} from '../../components/Modal/Modal';
 import {PageHeader} from '../../components/PageHeader/PageHeader';
 import {CartIcon, ProductGlyph} from '../../components/Icons';
 import styles from './ProductPage.module.css';

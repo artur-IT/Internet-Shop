@@ -26,7 +26,7 @@ export default function CartItem({
     const newQuantity = Number(value);
     calculateProductPrice(newQuantity, index);
   };
-  console.log(icon);
+
   return (
     <article className={styles.item} key={index}>
       <div className={styles.itemMedia} aria-hidden="true">
