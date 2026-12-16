@@ -26,11 +26,11 @@ export default function CartItem({
     const newQuantity = Number(value);
     calculateProductPrice(newQuantity, index);
   };
-
+  console.log(icon);
   return (
     <article className={styles.item} key={index}>
       <div className={styles.itemMedia} aria-hidden="true">
-        {/* <ProductGlyph icon={icon} size={48} /> */}
+        <ProductGlyph icon={icon ?? 'default'} size={48} />
       </div>
 
       <div className={styles.itemBody}>

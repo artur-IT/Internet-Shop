@@ -2,20 +2,14 @@
 export interface Product {
   id: string;
   name: string;
-  slug: string; // unique
   description: string;
   price: number;
   oldPrice?: number;
+  rating: number;
+  reviews: number;
   icon: string;
   categoryId: string;
   inStock: boolean;
-  rating?: number;
-  reviews?: number;
-  // for homepage slider / "deal of the day"
-  isNew?: boolean;
-  isPromo?: boolean;
-  isSale?: boolean;
-  isHit?: boolean;
 }
 
 // Product in Cart types

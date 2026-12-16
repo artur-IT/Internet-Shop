@@ -33,6 +33,7 @@ export default function ProductPage() {
       id: product?.id,
       name: product?.name,
       price: product?.price,
+      icon: product?.icon,
       quantity: quantity,
       totalPrice: quantity * product?.price,
     };
@@ -68,7 +69,7 @@ export default function ProductPage() {
       <div className={styles.top}>
         <section className={styles.gallery} aria-label="Zdjęcia produktu">
           <div className={styles.stage}>
-            {/* <ProductGlyph icon={product.icon} size={168} /> */}
+            <ProductGlyph icon={product.icon} size={168} />
             <p className={styles.stageCaption}>Widok {thumb + 1} z 3</p>
           </div>
 
@@ -82,7 +83,7 @@ export default function ProductPage() {
                 aria-label={`Pokaż widok ${index + 1}`}
                 aria-pressed={thumb === index}
               >
-                {/* <ProductGlyph icon={product.image} size={40} /> */}
+                <ProductGlyph icon={product.icon} size={40} />
               </button>
             ))}
           </div>
@@ -92,15 +93,15 @@ export default function ProductPage() {
             {product.name}
           </h2>
 
-          {/* <p className={styles.rating}>
+          <p className={styles.rating}>
             <span aria-hidden="true" className={styles.stars}>
               ★
             </span>
-            {product.rating.toFixed(1)}
-            <a href="#/produkt" className={styles.reviewsLink}>
+            {product.rating.toFixed(1)} /
+            <a href="#/opinions" className={styles.reviewsLink}>
               {product.reviews} opinii
             </a>
-          </p> */}
+          </p>
 
           <div className={styles.priceBox}>
             <span className={styles.price}>{product.price} zł</span>

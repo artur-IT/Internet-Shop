@@ -116,6 +116,27 @@ export const ProductGlyph = ({ icon, size = 48 }: { icon: string; size?: number 
           <path d="M24 52h16M32 44v8" />
         </svg>
       );
+    case 'laptop':
+      return (
+        <svg {...common}>
+          <rect x="10" y="10" width="44" height="32" rx="3" />
+          <path d="M6 48h52l-4-6H10l-4 6Z" />
+        </svg>
+      );
+    case 'desktop':
+      return (
+        <svg {...common}>
+          <rect x="8" y="8" width="48" height="34" rx="3" />
+          <path d="M32 42v10M22 52h20M18 26h28" />
+        </svg>
+      );
+    case 'tablet':
+      return (
+        <svg {...common}>
+          <rect x="16" y="6" width="32" height="52" rx="5" />
+          <circle cx="32" cy="52" r=".8" />
+        </svg>
+      );
     case 'console':
       return (
         <svg {...common}>

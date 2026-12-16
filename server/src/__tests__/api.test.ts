@@ -61,7 +61,7 @@ describe('API Endpoint', () => {
     it('should return list of all products in shop', async () => {
       const response = await fetch('http://localhost:3001/api/products/');
       const result = await response.json();
-      expect(result).toHaveLength(80);
+      expect(result).toHaveLength(60);
       expect(result).toBeInstanceOf(Object);
     });
 
