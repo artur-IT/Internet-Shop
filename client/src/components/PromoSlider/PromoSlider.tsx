@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
-import type { HTMLAttributes } from 'react';
-import { ChevronRight, ProductGlyph } from '../Icons';
-import { formatPrice } from '../../catalog';
-import type { Product } from '../../catalog';
+import {useEffect, useState} from 'react';
+import type {HTMLAttributes} from 'react';
+import {ChevronRight, ProductGlyph} from '../Icons';
+import type {Product} from '../../types/types';
 import styles from './PromoSlider.module.css';
 
 type PromoSliderProps = {
@@ -12,17 +11,27 @@ type PromoSliderProps = {
 
 /** Keeps inactive slides out of the tab order and the a11y tree. */
 const hiddenProps = (isActive: boolean) =>
-  isActive ? {} : ({ inert: false, 'aria-hidden': true } as unknown as HTMLAttributes<HTMLElement>);
+  isActive
+    ? {}
+    : ({
+        inert: false,
+        'aria-hidden': true,
+      } as unknown as HTMLAttributes<HTMLElement>);
 
-export function PromoSlider({ items, interval = 6000 }: PromoSliderProps) {
+export function PromoSlider({items, interval = 6000}: PromoSliderProps) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (paused || items.length < 2) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
     if (reduced) return;
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % items.length), interval);
+    const id = window.setInterval(
+      () => setIndex(i => (i + 1) % items.length),
+      interval,
+    );
     return () => window.clearInterval(id);
   }, [paused, interval, items.length]);
 
@@ -52,16 +61,17 @@ export function PromoSlider({ items, interval = 6000 }: PromoSliderProps) {
               <div className={styles.copy}>
                 <span className={styles.eyebrow}>Promocja tygodnia</span>
                 <h2 className={styles.title}>{product.name}</h2>
-                <p className={styles.desc}>{product.short}</p>
 
                 <p className={styles.priceRow}>
-                  <span className={styles.price}>{formatPrice(product.price)}</span>
+                  <span className={styles.price}>{product.price} zł</span>
                   {product.oldPrice && (
-                    <s className={styles.oldPrice}>{formatPrice(product.oldPrice)}</s>
+                    <s className={styles.oldPrice}>{product.oldPrice}</s>
                   )}
                   {product.oldPrice && (
                     <span className={styles.saving}>
-                      -{Math.round((1 - product.price / product.oldPrice) * 100)}%
+                      -
+                      {Math.round((1 - product.price / product.oldPrice) * 100)}
+                      %
                     </span>
                   )}
                 </p>
@@ -74,7 +84,6 @@ export function PromoSlider({ items, interval = 6000 }: PromoSliderProps) {
 
               <div className={styles.visual} aria-hidden="true">
                 <ProductGlyph icon={product.icon} size={104} />
-                <span className={styles.visualBrand}>{product.brand}</span>
               </div>
             </article>
           );

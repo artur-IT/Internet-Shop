@@ -6,15 +6,15 @@ export const orderHistory = [
     totalAmount: 1300,
     items: [
       {
-        productId: 'product-1',
-        productName: 'Gaming Mouse RGB',
+        id: 'product-1',
+        name: 'Gaming Mouse RGB',
         price: 150,
         quantity: 1,
         thumbnailPath: '/images/mouse-rgb.jpg',
       },
       {
-        productId: 'product-2',
-        productName: 'Mechanical Keyboard',
+        id: 'product-2',
+        name: 'Mechanical Keyboard',
         price: 100,
         quantity: 2,
         thumbnailPath: '/images/keyboard-mech.jpg',
@@ -29,8 +29,8 @@ export const orderHistory = [
     totalAmount: 900,
     items: [
       {
-        productId: 'product-3',
-        productName: '4K Monitor 27"',
+        id: 'product-3',
+        name: '4K Monitor 27"',
         price: 350,
         quantity: 1,
         thumbnailPath: '/images/monitor-4k.jpg',
@@ -45,15 +45,15 @@ export const orderHistory = [
     totalAmount: 2200,
     items: [
       {
-        productId: 'product-4',
-        productName: 'Gaming Laptop RTX 4070',
+        id: 'product-4',
+        name: 'Gaming Laptop RTX 4070',
         price: 1900,
         quantity: 1,
         thumbnailPath: '/images/laptop-gaming.jpg',
       },
       {
-        productId: 'product-5',
-        productName: 'Wireless Headset RGB',
+        id: 'product-5',
+        name: 'Wireless Headset RGB',
         price: 300,
         quantity: 1,
         thumbnailPath: '/images/headset-rgb.jpg',
@@ -68,8 +68,8 @@ export const orderHistory = [
     totalAmount: 600,
     items: [
       {
-        productId: 'product-6',
-        productName: 'USB-C Hub 10 Port',
+        id: 'product-6',
+        name: 'USB-C Hub 10 Port',
         price: 100,
         quantity: 2,
         thumbnailPath: '/images/hub-usb.jpg',
@@ -84,15 +84,15 @@ export const orderHistory = [
     totalAmount: 500,
     items: [
       {
-        productId: 'product-7',
-        productName: 'External SSD 1TB',
+        id: 'product-7',
+        name: 'External SSD 1TB',
         price: 300,
         quantity: 1,
         thumbnailPath: '/images/ssd-external.jpg',
       },
       {
-        productId: 'product-8',
-        productName: 'USB-C Cable 3m',
+        id: 'product-8',
+        name: 'USB-C Cable 3m',
         price: 20,
         quantity: 2,
         thumbnailPath: '/images/cable-usbc.jpg',

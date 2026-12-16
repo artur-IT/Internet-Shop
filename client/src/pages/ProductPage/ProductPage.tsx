@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Button, ButtonLink } from '../../components/Button/Button';
-import { Modal } from '../../components/Modal/Modal';
-import { PageHeader } from '../../components/PageHeader/PageHeader';
-import { CartIcon, ProductGlyph } from '../../components/Icons';
-import { formatPrice } from '../../catalog';
+import {useEffect, useState} from 'react';
+import {Button, ButtonLink} from '../../components/Button/Button';
+import {PageHeader} from '../../components/PageHeader/PageHeader';
+import {CartIcon, ProductGlyph} from '../../components/Icons';
 import styles from './ProductPage.module.css';
-import { useParams } from 'react-router-dom';
+import {useParams} from 'react-router-dom';
 import NotFound from '../../components/NotFound';
+import {useCart} from '../../context/CartContext';
+import type {Product} from '../../types/types';
 
 const specs = [
   ['Procesor', 'AMD Ryzen 5 7530U'],
@@ -17,41 +17,36 @@ const specs = [
   ['Gwarancja', '24 miesiące (producent)'],
 ];
 
-type ProductDetails = {
-  id: string;
-  name: string;
-  brand: string;
-  price: number;
-  stock: number;
-  stockStatus: string;
-  icon: string;
-  description: string;
-  sku: string;
-};
-
 export default function ProductPage() {
-  const { categorySlug, prodSlug, subSlug } = useParams();
+  const {dispatch} = useCart();
+  const {categorySlug, prodSlug, subSlug} = useParams();
   const [error, setError] = useState(false);
-  const [product, setProduct] = useState<ProductDetails | null>(null);
+  const [product, setProduct] = useState<Product | null>(null);
 
   const [quantity, setQuantity] = useState(1);
-  const [modalOpen, setModalOpen] = useState(false);
   const [thumb, setThumb] = useState(0);
 
-
   const confirmAdd = () => {
-    setModalOpen(false);
-    setQuantity(1);
+    if (!product) return;
+    const productToCart = {
+      id: product?.id,
+      name: product?.name,
+      price: product?.price,
+      icon: product?.icon,
+      quantity: quantity,
+      totalPrice: quantity * product?.price,
+    };
+    dispatch({type: 'ADD_ITEM', payload: productToCart});
   };
 
   useEffect(() => {
     fetch(`http://localhost:3001/api/products/${prodSlug}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Product not found");
+      .then(res => {
+        if (!res.ok) throw new Error('Product not found');
         return res.json();
       })
-      .then((data: ProductDetails) => setProduct(data))
-      .catch((err) => {
+      .then((data: Product) => setProduct(data))
+      .catch(err => {
         setError(true);
         console.log(err);
       });
@@ -64,9 +59,9 @@ export default function ProductPage() {
     <div className={styles.page}>
       <PageHeader
         crumbs={[
-          { label: 'Strona główna', href: '/' },
-          { label: categorySlug as string, href: `/category/${categorySlug}` },
-          { label: subSlug as string },
+          {label: 'Strona główna', href: '/'},
+          {label: categorySlug as string, href: `/category/${categorySlug}`},
+          {label: subSlug as string},
         ]}
       />
 
@@ -78,7 +73,7 @@ export default function ProductPage() {
           </div>
 
           <div className={styles.thumbs}>
-            {[0, 1, 2].map((index) => (
+            {[0, 1, 2].map(index => (
               <button
                 key={index}
                 type="button"
@@ -92,37 +87,52 @@ export default function ProductPage() {
             ))}
           </div>
         </section>
-
         <section className={styles.buyBox} aria-labelledby="buy-title">
-          <p className={styles.brand}>{product.brand}</p>
           <h2 className={styles.title} id="buy-title">
             {product.name}
           </h2>
 
-          {/* <p className={styles.rating}>
+          <p className={styles.rating}>
             <span aria-hidden="true" className={styles.stars}>
               ★
             </span>
-            {product.rating.toFixed(1)}
-            <a href="#/produkt" className={styles.reviewsLink}>
+            {product.rating.toFixed(1)} /
+            <a href="#/opinions" className={styles.reviewsLink}>
               {product.reviews} opinii
             </a>
-          </p> */}
+          </p>
 
           <div className={styles.priceBox}>
-            <span className={styles.price}>{formatPrice(product.price)}</span>
-
+            <span className={styles.price}>{product.price} zł</span>
             <span className={styles.vat}>cena z VAT</span>
           </div>
 
           <p className={styles.stock}>
-            <span className={styles.dot} aria-hidden="true" />
-            W magazynie · wysyłka dziś do 15:00
+            <span className={styles.dot} aria-hidden="true" />W magazynie ·
+            wysyłka dziś do 15:00
           </p>
+
+          <div className={styles.qty}>
+            <label className={styles.qtyLabel} htmlFor="modal-qty">
+              Ilość
+            </label>
+            <select
+              id="modal-qty"
+              className={styles.qtySelect}
+              value={quantity}
+              onChange={e => setQuantity(Number(e.target.value))}
+            >
+              {[1, 2, 3, 4, 5].map(value => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <div className={styles.actions}>
             <Button
-              onClick={() => setModalOpen(true)}
+              onClick={() => confirmAdd()}
               icon={<CartIcon size={18} />}
               block
             >
@@ -138,15 +148,12 @@ export default function ProductPage() {
             <li>Zwrot do 30 dni bez podania przyczyny</li>
             <li>Gwarancja 24 miesiące</li>
           </ul>
-
-
-        </section> <section className={styles.panel} aria-labelledby="desc-title">
+        </section>{' '}
+        <section className={styles.panel} aria-labelledby="desc-title">
           <h2 className={styles.panelTitle} id="desc-title">
             Opis
           </h2>
-          <p className={styles.text}>
-            {product.description}
-          </p>
+          <p className={styles.text}>{product.description}</p>
         </section>
       </div>
 
@@ -156,7 +163,9 @@ export default function ProductPage() {
             Specyfikacja
           </h2>
           <table className={styles.table}>
-            <caption className="visually-hidden">Dane techniczne produktu {product.name}</caption>
+            <caption className="visually-hidden">
+              Dane techniczne produktu {product.name}
+            </caption>
             <tbody>
               {specs.map(([label, value]) => (
                 <tr key={label}>
@@ -167,51 +176,7 @@ export default function ProductPage() {
             </tbody>
           </table>
         </section>
-
-
       </div>
-
-      <Modal
-        open={modalOpen}
-        title="Dodaj do koszyka"
-        description={product.name}
-        onClose={() => setModalOpen(false)}
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setModalOpen(false)}>
-              Anuluj
-            </Button>
-            <Button onClick={confirmAdd}>Dodaj do koszyka</Button>
-          </>
-        }
-      >
-        <div className={styles.modalRow}>
-          <div className={styles.modalThumb} aria-hidden="true">
-            <ProductGlyph icon={product.icon} size={44} />
-          </div>
-          <div className={styles.modalInfo}>
-            <p className={styles.modalPrice}>{formatPrice(product.price)}</p>
-            <p className={styles.modalStock}>Dostępny · wysyłka w 24 h</p>
-          </div>
-          <div className={styles.qty}>
-            <label className={styles.qtyLabel} htmlFor="modal-qty">
-              Ilość
-            </label>
-            <select
-              id="modal-qty"
-              className={styles.qtySelect}
-              value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
-            >
-              {[1, 2, 3, 4, 5].map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </Modal>
     </div>
   );
 }
