@@ -7,6 +7,7 @@ import {useParams} from 'react-router-dom';
 import NotFound from '../../components/NotFound';
 import {useCart} from '../../context/CartContext';
 import type {Product} from '../../types/types';
+import {useToast} from '../../components/Toast/ToastProvider';
 
 const specs = [
   ['Procesor', 'AMD Ryzen 5 7530U'],
@@ -22,6 +23,7 @@ export default function ProductPage() {
   const {categorySlug, prodSlug, subSlug} = useParams();
   const [error, setError] = useState(false);
   const [product, setProduct] = useState<Product | null>(null);
+  const {push} = useToast();
 
   const [quantity, setQuantity] = useState(1);
   const [thumb, setThumb] = useState(0);
@@ -37,6 +39,7 @@ export default function ProductPage() {
       totalPrice: quantity * product?.price,
     };
     dispatch({type: 'ADD_ITEM', payload: productToCart});
+    push('Dadano do koszyka.', 'info');
   };
 
   useEffect(() => {

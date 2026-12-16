@@ -20,6 +20,7 @@ export default function Cart() {
   const discountPercent = 0.05;
   const discount = summary - summary * discountPercent;
   const freeShipping = 500;
+  const shipping = summary >= freeShipping ? 0 : 15;
 
   const calculateSum = () => {
     myCart.forEach(el => (el.totalPrice = el.quantity * el.price));
@@ -39,30 +40,6 @@ export default function Cart() {
     });
     calculateSum();
   };
-
-  const shipping = summary >= freeShipping ? 0 : 15;
-
-  // const saveOrdertoFile = async () => {
-  //   let finallyCart: {}[] = []
-  //   cart?.forEach(el => el.quantity !== 0 ? finallyCart.push(el) : null)
-
-  //   await fetch('http://localhost:3001/api/orders', {
-  //     method: 'POST',
-  //     headers: {
-  //       'Content-Type': 'application/json',
-  //     },
-  //     body: JSON.stringify({
-  //       cart: finallyCart,
-  //       cartValue: summary,
-  //       orderDate: new Date().toLocaleString("pl-PL")
-  //     })
-  //   })
-  //     .then((res) => {
-  //       if (!res.ok) throw new Error("Order not saved!");
-  //       return res.json();
-  //     })
-  //     .catch((err) => console.log("Błąd zapisu do pliku historii zamówień ", err))
-  // }
 
   const saveCartLocalStorage = () => {
     let finallyCart: {}[] = [];
@@ -208,24 +185,19 @@ export default function Cart() {
 
           <Button
             block
-            onClick={() =>
-              push('Przejście do płatności (nie zaimplementowano).', 'info')
-            }
+            disabled={summary ? false : true}
+            onClick={() => {
+              push('Przejście do płatności (nie zaimplementowano).', 'info');
+              saveCartLocalStorage();
+            }}
           >
             Przejdź do kasy
           </Button>
-          <button
-            disabled={summary ? false : true}
-            onClick={saveCartLocalStorage}
-          >
-            Zapłać
-          </button>
 
           <ul className={styles.methods} aria-label="Dostępne metody płatności">
             <li>BLIK</li>
             <li>Przelew</li>
             <li>Karta</li>
-            <li>Ratunki 0%</li>
           </ul>
         </aside>
       </div>
