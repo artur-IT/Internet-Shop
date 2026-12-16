@@ -43,7 +43,17 @@ export default function Cart() {
 
   const saveCartLocalStorage = () => {
     let finallyCart: {}[] = [];
-    myCart?.forEach(el => (el.quantity !== 0 ? finallyCart.push(el) : null));
+    myCart?.forEach(el => {
+      el.quantity !== 0 ? finallyCart.push(el) : null;
+      // el.orderDate = new Date().toLocaleString('pl-PL', {
+      //   timeZone: 'Europe/Warsaw',
+      // });
+    });
+    finallyCart.push({
+      orderDate: new Date().toLocaleString('pl-PL', {
+        timeZone: 'Europe/Warsaw',
+      }),
+    });
     localStorage.setItem('cart', JSON.stringify(finallyCart));
   };
 

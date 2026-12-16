@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import NotFound from '../../components/NotFound';
+import styles from './OrderHistory.module.css';
 
 type OrderItem = {
   name: string;
@@ -10,6 +11,7 @@ type OrderItem = {
 type Order = {
   id: string;
   items: OrderItem[];
+  orderDate: string;
 };
 
 export default function OrderHistory() {
@@ -28,27 +30,61 @@ export default function OrderHistory() {
         console.log(err);
       });
   }, []);
+  console.log(orderHistory);
 
   if (error) return <NotFound info="Brak historii zamówień." />;
   if (!error && orderHistory.length === 0) return <p>Wczytywanie...</p>;
 
   return (
-    <div className="category">
-      <h1>Historia Zamówień</h1>
+    <article className={styles.layout}>
+      <h2 style={{marginTop: 14}}>Historia Zamówień</h2>
       {orderHistory.map((order: Order) => (
-        <div key={order.id} className="order">
-          <h4>Numer zamówienia: {order.id}</h4>
-          <ul className="order-history">
+        <div key={order.id} className={styles.item}>
+          <ul className={styles.order} aria-label={`Zamówienie ${order.id}`}>
+            <div className={styles.itemHeader}>
+              <div>Nazwa</div>
+              <div style={{textAlign: 'center'}}>Ilość</div>
+              <div style={{textAlign: 'center'}}>Wartość</div>
+            </div>
+
             {order.items.map((item: OrderItem, index: number) => (
-              <li key={index}>
-                <p>{item.name}</p>
-                <p>Ilość: {item.quantity} szt.</p>
-                <p>Cena: {item.price} zł</p>
+              <li
+                className={styles.order}
+                aria-label={`Zamówienie ${order.id}`}
+                key={index}
+              >
+                <div>
+                  <p>{item.name}</p>
+                </div>
+                <div style={{margin: '0 auto'}}>
+                  <p> {item.quantity} szt.</p>
+                </div>
+                <div style={{margin: '0 auto'}}>
+                  <p> {item.price} zł</p>
+                </div>
               </li>
             ))}
+
+            <div className={styles.orderFooter}>
+              <p>Zamówienie nr: {order.id}</p>
+              <p>z dnia: {order.orderDate}</p>
+              <p
+                style={{
+                  marginRight: 16,
+                  textAlign: 'right',
+                }}
+              >
+                Razem:{' '}
+                {order.items.reduce(
+                  (sum, item) => sum + item.price * item.quantity,
+                  0,
+                )}{' '}
+                zł
+              </p>
+            </div>
           </ul>
         </div>
       ))}
-    </div>
+    </article>
   );
 }

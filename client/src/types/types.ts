@@ -21,6 +21,7 @@ export interface CartItem {
   quantity: number;
   totalPrice: number;
   icon?: string;
+  orderDate: string;
 }
 
 // User Order History types
