@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useEffect, useReducer } from 'react';
-import type { CartItem } from '../../src/types'
+import React, {createContext, useContext, useEffect, useReducer} from 'react';
+import type {CartItem} from '../types/types';
 
 interface CartContextType {
   myCart: CartItem[];
@@ -8,25 +8,23 @@ interface CartContextType {
 }
 
 type CartAction =
-  | { type: 'ADD_ITEM'; payload: CartItem }
-  | { type: 'REMOVE_ITEM'; payload: string }
-  | { type: 'UPDATE_QUANTITY'; payload: { id: string; quantity: number } };
+  | {type: 'ADD_ITEM'; payload: CartItem}
+  | {type: 'REMOVE_ITEM'; payload: string}
+  | {type: 'UPDATE_QUANTITY'; payload: {id: string; quantity: number}};
 
 const cartReducer = (state: CartItem[], action: CartAction): CartItem[] => {
-  console.log(state, action);
   switch (action.type) {
     case 'ADD_ITEM':
       return [...state, action.payload];
     case 'REMOVE_ITEM':
-      return state.filter(item => item.productId !== action.payload);
+      return state.filter(item => item.id !== action.payload);
     case 'UPDATE_QUANTITY':
       return state.map(item =>
-        item.productId === action.payload.id
-          ? { ...item, quantity: action.payload.quantity }
-          : item
+        item.id === action.payload.id
+          ? {...item, quantity: action.payload.quantity}
+          : item,
       );
     default:
-
       return state;
   }
 };
@@ -41,7 +39,7 @@ export const useCart = () => {
   return context;
 };
 
-export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
+export const CartProvider: React.FC<{children: React.ReactNode}> = ({
   children,
 }) => {
   const loadCartFromLocalStorage = () => {
@@ -53,18 +51,20 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   };
 
-  const [myCart, dispatch] = useReducer(cartReducer, loadCartFromLocalStorage());
+  const [myCart, dispatch] = useReducer(
+    cartReducer,
+    loadCartFromLocalStorage(),
+  );
 
-  let cartCounter = myCart?.length
+  let cartCounter = myCart?.length;
 
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(myCart));
   }, [myCart]);
 
   return (
-    <CartContext.Provider value={{ myCart, dispatch, cartCounter }}>
+    <CartContext.Provider value={{myCart, dispatch, cartCounter}}>
       {children}
     </CartContext.Provider>
   );
 };
-

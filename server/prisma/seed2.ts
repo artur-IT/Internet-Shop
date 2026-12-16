@@ -84,6 +84,8 @@ export const categories = [
             price: 3799.0,
             stock: 11,
             stockStatus: 'in_stock',
+            icon: 'desktop',
+
             description:
               'Komputer PC do gier i codziennej pracy z dedykowaną kartą graficzną.',
           },
@@ -106,6 +108,7 @@ export const categories = [
             price: 2699.0,
             stock: 22,
             stockStatus: 'in_stock',
+            icon: 'desktop',
             description:
               'Cichy komputer biurowy przygotowany do pracy z dokumentami i aplikacjami firmowymi.',
           },
@@ -117,6 +120,7 @@ export const categories = [
             price: 11499.0,
             stock: 2,
             stockStatus: 'low_stock',
+            icon: 'desktop',
             description:
               'Stacja robocza do montażu wideo, grafiki 3D i renderowania.',
           },
@@ -157,6 +161,7 @@ export const categories = [
             price: 1899.0,
             stock: 12,
             stockStatus: 'in_stock',
+            icon: 'tablet',
             description:
               'Tablet z ekranem 10,9 cala i rysikiem S Pen w zestawie.',
           },

@@ -1,28 +1,30 @@
-import { useEffect, useState } from "react";
-import type { CartItem as CartTypes } from '../../types'
-import CartItem from "../../components/CartItem/CartItem";
-import { PageHeader } from "../../components/PageHeader/PageHeader";
-import styles from "../Cart/Cart.module.css"
-import { EmptyState } from "../../components/EmptyState/EmptyState";
-import { CartIcon } from "../../components/Icons";
-import { Button, ButtonLink } from "../../components/Button/Button";
-import { useToast } from "../../components/Toast/ToastProvider";
-import { formatPrice } from '../../catalog';
-import { useCart } from '../../context/CartContext';
+import {useEffect, useState} from 'react';
+import type {CartItem as CartTypes} from '../../types/types';
+import CartItem from '../../components/CartItem/CartItem';
+import {PageHeader} from '../../components/PageHeader/PageHeader';
+import styles from '../Cart/Cart.module.css';
+import {EmptyState} from '../../components/EmptyState/EmptyState';
+import {CartIcon} from '../../components/Icons';
+import {Button, ButtonLink} from '../../components/Button/Button';
+import {useToast} from '../../components/Toast/ToastProvider';
+import {useCart} from '../../context/CartContext';
 
 export default function Cart() {
-  const { myCart, dispatch } = useCart()
-  const [summary, setSummary] = useState<number>(0)
+  const {myCart, dispatch} = useCart();
+  const [summary, setSummary] = useState<number>(0);
 
-  const { push } = useToast();
+  const {push} = useToast();
   const [code, setCode] = useState('');
   const [applied, setApplied] = useState(false);
 
   const calculateSum = () => {
-    myCart.forEach(el => el.totalPrice = el.quantity * el.price)
-    const result = myCart.reduce((accu, currenValue) => accu + currenValue.totalPrice, 0)
-    setSummary(Number(result))
-  }
+    myCart.forEach(el => (el.totalPrice = el.quantity * el.price));
+    const result = myCart.reduce(
+      (accu, currenValue) => accu + currenValue.totalPrice,
+      0,
+    );
+    setSummary(Number(result));
+  };
 
   const calculateProductPrice = (newQuantity: number, position: number) => {
     myCart?.forEach((el: CartTypes, index: number) => {
@@ -30,9 +32,9 @@ export default function Cart() {
         el.quantity = newQuantity;
         el.totalPrice = el.price * el.quantity;
       }
-    })
-    calculateSum()
-  }
+    });
+    calculateSum();
+  };
 
   // const saveOrdertoFile = async () => {
   //   let finallyCart: {}[] = []
@@ -57,10 +59,10 @@ export default function Cart() {
   // }
 
   const saveCartLocalStorage = () => {
-    let finallyCart: {}[] = []
-    myCart?.forEach(el => el.quantity !== 0 ? finallyCart.push(el) : null)
-    localStorage.setItem("cart", JSON.stringify(finallyCart))
-  }
+    let finallyCart: {}[] = [];
+    myCart?.forEach(el => (el.quantity !== 0 ? finallyCart.push(el) : null));
+    localStorage.setItem('cart', JSON.stringify(finallyCart));
+  };
 
   const applyCode = (event: React.FormEvent) => {
     event.preventDefault();
@@ -73,22 +75,22 @@ export default function Cart() {
   };
 
   const removeItem = (id: string) => {
-    dispatch({ type: 'REMOVE_ITEM', payload: id })
-    push("Produkt usunięty z koszyka.", "info");
-    calculateSum()
-  }
+    dispatch({type: 'REMOVE_ITEM', payload: id});
+    push('Produkt usunięty z koszyka.', 'info');
+    calculateSum();
+  };
 
-  const savedCart = localStorage.getItem('cart')
-  if (savedCart === "[]" || savedCart == 'undefined') {
+  const savedCart = localStorage.getItem('cart');
+  if (savedCart === '[]' || savedCart == 'undefined') {
     fetch('http://localhost:3001/api/cart')
-      .then((res) => {
-        if (!res.ok) throw new Error("Cart is empty");
+      .then(res => {
+        if (!res.ok) throw new Error('Cart is empty');
         return res.json();
       })
       .then(data => {
         localStorage.setItem('cart', JSON.stringify(data));
-        return data
-      })
+        return data;
+      });
   }
 
   useEffect(() => {
@@ -98,7 +100,9 @@ export default function Cart() {
   if (myCart?.length === 0 || typeof myCart === 'undefined') {
     return (
       <div className={styles.page}>
-        <PageHeader crumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Koszyk' }]} />
+        <PageHeader
+          crumbs={[{label: 'Strona główna', href: '/'}, {label: 'Koszyk'}]}
+        />
         <EmptyState
           icon={<CartIcon size={24} />}
           title="Twój koszyk jest pusty"
@@ -112,7 +116,7 @@ export default function Cart() {
   return (
     <div className={styles.page}>
       <PageHeader
-        crumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Koszyk' }]}
+        crumbs={[{label: 'Strona główna', href: '/'}, {label: 'Koszyk'}]}
       />
 
       <div className={styles.layout}>
@@ -126,22 +130,24 @@ export default function Cart() {
               <CartItem
                 key={index}
                 index={index}
-                name={el.productName}
-                productId={el.productId}
+                name={el.name}
+                productId={el.id}
                 price={el.price}
                 quantity={el.quantity}
-                totalPrice={el.totalPrice}
+                icon={el.icon}
                 calculateProductPrice={calculateProductPrice}
-                onRemove={removeItem} />
-            )
-          }
-          )}
+                onRemove={removeItem}
+              />
+            );
+          })}
 
           <div className={styles.listFooter}>
             <a className={styles.backLink} href="/">
               ← Kontynuuj zakupy
             </a>
-            <p className={styles.taxNote}>Faktura VAT dostępna po zalogowaniu.</p>
+            <p className={styles.taxNote}>
+              Faktura VAT dostępna po zalogowaniu.
+            </p>
           </div>
         </section>
 
@@ -153,27 +159,27 @@ export default function Cart() {
           <dl className={styles.summaryList}>
             <div>
               <dt>Wartość produktów</dt>
-              <dd>{formatPrice(summary)}</dd>
+              <dd>{summary} zł</dd>
             </div>
             <div>
               <dt>Dostawa</dt>
-              {/* <dd>{shipping === 0 ? '0 zł' : formatPrice(shipping)}</dd> */}
+              {/* <dd>{shipping === 0 ? '0 zł' : (shipping)}</dd> */}
             </div>
             {applied && (
               <div className={styles.discount}>
                 <dt>Kod COMPX15</dt>
-                {/* <dd>-{formatPrice(discount)}</dd> */}
+                {/* <dd>-{(discount)}</dd> */}
               </div>
             )}
             <div className={styles.summaryTotal}>
               <dt>Do zapłaty</dt>
-              {/* <dd>{formatPrice(total)}</dd> */}
+              {/* <dd>{(total)}</dd> */}
             </div>
           </dl>
 
           {/* {missing > 0 && (
             <p className={styles.shippingHint}>
-              Dodaj produkty za <strong>{formatPrice(missing)}</strong>, aby otrzymać darmową dostawę.
+              Dodaj produkty za <strong>{(missing)}</strong>, aby otrzymać darmową dostawę.
             </p>
           )} */}
 
@@ -188,7 +194,7 @@ export default function Cart() {
                 name="code"
                 placeholder="np. COMPX15"
                 value={code}
-                onChange={(e) => setCode(e.target.value)}
+                onChange={e => setCode(e.target.value)}
                 autoComplete="off"
               />
               <Button type="submit" variant="secondary" size="sm">
@@ -197,7 +203,10 @@ export default function Cart() {
             </div>
           </form>
 
-          <Button block onClick={() => push('Przejście do płatności (demo).', 'info')}>
+          <Button
+            block
+            onClick={() => push('Przejście do płatności (demo).', 'info')}
+          >
             Przejdź do kasy
           </Button>
 
@@ -208,10 +217,11 @@ export default function Cart() {
             <li>Ratunki 0%</li>
           </ul>
         </aside>
-
       </div>
 
-      <button disabled={summary ? false : true} onClick={saveCartLocalStorage}>Zapłać</button>
+      <button disabled={summary ? false : true} onClick={saveCartLocalStorage}>
+        Zapłać
+      </button>
     </div>
   );
 }

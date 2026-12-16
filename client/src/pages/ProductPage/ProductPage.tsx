@@ -1,14 +1,13 @@
-import { useEffect, useState } from 'react';
-import { Button, ButtonLink } from '../../components/Button/Button';
-import { Modal } from '../../components/Modal/Modal';
-import { PageHeader } from '../../components/PageHeader/PageHeader';
-import { CartIcon, ProductGlyph } from '../../components/Icons';
-import { formatPrice } from '../../catalog';
+import {useEffect, useState} from 'react';
+import {Button, ButtonLink} from '../../components/Button/Button';
+import {Modal} from '../../components/Modal/Modal';
+import {PageHeader} from '../../components/PageHeader/PageHeader';
+import {CartIcon, ProductGlyph} from '../../components/Icons';
 import styles from './ProductPage.module.css';
-import { useParams } from 'react-router-dom';
+import {useParams} from 'react-router-dom';
 import NotFound from '../../components/NotFound';
-import { useCart } from '../../context/CartContext';
-import type { CartItem } from '../../types';
+import {useCart} from '../../context/CartContext';
+import type {Product} from '../../types/types';
 
 const specs = [
   ['Procesor', 'AMD Ryzen 5 7530U'],
@@ -20,35 +19,34 @@ const specs = [
 ];
 
 export default function ProductPage() {
-  const { dispatch } = useCart()
-  const { categorySlug, prodSlug, subSlug } = useParams();
+  const {dispatch} = useCart();
+  const {categorySlug, prodSlug, subSlug} = useParams();
   const [error, setError] = useState(false);
-  const [product, setProduct] = useState<CartItem | null>(null);
+  const [product, setProduct] = useState<Product | null>(null);
 
   const [quantity, setQuantity] = useState(1);
   const [thumb, setThumb] = useState(0);
 
   const confirmAdd = () => {
-    console.log(product);
+    if (!product) return;
     const productToCart = {
-      productId: product?.id,
-      slug: product?.slug,
-      productName: product?.name,
+      id: product?.id,
+      name: product?.name,
       price: product?.price,
       quantity: quantity,
-      totalPrice: () => { return quantity * product?.price }
-    }
-    dispatch({ type: 'ADD_ITEM', payload: productToCart })
+      totalPrice: quantity * product?.price,
+    };
+    dispatch({type: 'ADD_ITEM', payload: productToCart});
   };
 
   useEffect(() => {
     fetch(`http://localhost:3001/api/products/${prodSlug}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Product not found");
+      .then(res => {
+        if (!res.ok) throw new Error('Product not found');
         return res.json();
       })
-      .then((data: CartItem) => setProduct(data))
-      .catch((err) => {
+      .then((data: Product) => setProduct(data))
+      .catch(err => {
         setError(true);
         console.log(err);
       });
@@ -61,21 +59,21 @@ export default function ProductPage() {
     <div className={styles.page}>
       <PageHeader
         crumbs={[
-          { label: 'Strona główna', href: '/' },
-          { label: categorySlug as string, href: `/category/${categorySlug}` },
-          { label: subSlug as string },
+          {label: 'Strona główna', href: '/'},
+          {label: categorySlug as string, href: `/category/${categorySlug}`},
+          {label: subSlug as string},
         ]}
       />
 
       <div className={styles.top}>
         <section className={styles.gallery} aria-label="Zdjęcia produktu">
           <div className={styles.stage}>
-            <ProductGlyph icon={product.icon} size={168} />
+            {/* <ProductGlyph icon={product.icon} size={168} /> */}
             <p className={styles.stageCaption}>Widok {thumb + 1} z 3</p>
           </div>
 
           <div className={styles.thumbs}>
-            {[0, 1, 2].map((index) => (
+            {[0, 1, 2].map(index => (
               <button
                 key={index}
                 type="button"
@@ -84,14 +82,12 @@ export default function ProductPage() {
                 aria-label={`Pokaż widok ${index + 1}`}
                 aria-pressed={thumb === index}
               >
-                <ProductGlyph icon={product.icon} size={40} />
+                {/* <ProductGlyph icon={product.image} size={40} /> */}
               </button>
             ))}
           </div>
         </section>
-
         <section className={styles.buyBox} aria-labelledby="buy-title">
-          <p className={styles.brand}>{product.brand}</p>
           <h2 className={styles.title} id="buy-title">
             {product.name}
           </h2>
@@ -107,13 +103,13 @@ export default function ProductPage() {
           </p> */}
 
           <div className={styles.priceBox}>
-            <span className={styles.price}>{formatPrice(product.price)}</span>
+            <span className={styles.price}>{product.price} zł</span>
             <span className={styles.vat}>cena z VAT</span>
           </div>
 
           <p className={styles.stock}>
-            <span className={styles.dot} aria-hidden="true" />
-            W magazynie · wysyłka dziś do 15:00
+            <span className={styles.dot} aria-hidden="true" />W magazynie ·
+            wysyłka dziś do 15:00
           </p>
 
           <div className={styles.qty}>
@@ -124,9 +120,9 @@ export default function ProductPage() {
               id="modal-qty"
               className={styles.qtySelect}
               value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
+              onChange={e => setQuantity(Number(e.target.value))}
             >
-              {[1, 2, 3, 4, 5].map((value) => (
+              {[1, 2, 3, 4, 5].map(value => (
                 <option key={value} value={value}>
                   {value}
                 </option>
@@ -152,14 +148,12 @@ export default function ProductPage() {
             <li>Zwrot do 30 dni bez podania przyczyny</li>
             <li>Gwarancja 24 miesiące</li>
           </ul>
-
-        </section> <section className={styles.panel} aria-labelledby="desc-title">
+        </section>{' '}
+        <section className={styles.panel} aria-labelledby="desc-title">
           <h2 className={styles.panelTitle} id="desc-title">
             Opis
           </h2>
-          <p className={styles.text}>
-            {product.description}
-          </p>
+          <p className={styles.text}>{product.description}</p>
         </section>
       </div>
 
@@ -169,7 +163,9 @@ export default function ProductPage() {
             Specyfikacja
           </h2>
           <table className={styles.table}>
-            <caption className="visually-hidden">Dane techniczne produktu {product.name}</caption>
+            <caption className="visually-hidden">
+              Dane techniczne produktu {product.name}
+            </caption>
             <tbody>
               {specs.map(([label, value]) => (
                 <tr key={label}>
