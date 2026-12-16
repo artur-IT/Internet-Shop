@@ -10,6 +10,7 @@ interface CartContextType {
 type CartAction =
   | {type: 'ADD_ITEM'; payload: CartItem}
   | {type: 'REMOVE_ITEM'; payload: string}
+  | {type: 'CLEAR_CART'; payload: string}
   | {type: 'UPDATE_QUANTITY'; payload: {id: string; quantity: number}};
 
 const cartReducer = (state: CartItem[], action: CartAction): CartItem[] => {
@@ -18,6 +19,8 @@ const cartReducer = (state: CartItem[], action: CartAction): CartItem[] => {
       return [...state, action.payload];
     case 'REMOVE_ITEM':
       return state.filter(item => item.id !== action.payload);
+    case 'CLEAR_CART':
+      return [];
     case 'UPDATE_QUANTITY':
       return state.map(item =>
         item.id === action.payload.id
