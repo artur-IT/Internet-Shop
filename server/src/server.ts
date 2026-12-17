@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import categoryRoutes from './routes/category.routes';
 import productsRoutes from './routes/products.routes';
+import promoRoutes from './routes/promoProducts.routes';
 import searchRoutes from './routes/search.routes';
 import cartRoutes from './routes/cart.routes';
 import orderRoutes from './routes/order-history.routes';
@@ -28,6 +29,7 @@ app.use('/api/cart', cartRoutes);
 app.use('/api/order-history', orderRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/orders', ordersRoutes);
+app.use('/api/promo', promoRoutes);
 
 app.listen(serverPort, () => {
   console.log(`Server is running on port ${serverPort}`);

@@ -7,45 +7,11 @@ import {TopNav} from '../TopNav/TopNav';
 import {PromoSlider} from '../PromoSlider/PromoSlider';
 import stylesHeader from '../Header/Header.module.css';
 
-const promoProducts = [
-  {
-    id: 'p2',
-    slug: 'dell-u2724d',
-    name: 'Dell UltraSharp U2724D 27"',
-    price: 1899,
-    oldPrice: 2299,
-    rating: 4.8,
-    reviews: 64,
-    badge: 'Promocja',
-    short: 'IPS Black, QHD, 120 Hz, USB-C',
-    icon: 'monitor',
-    description: 'Monitor Dell UltraSharp U2724D 27"',
-    categoryId: 'monitory',
-    inStock: true,
-  },
-  {
-    id: 'p3',
-    slug: 'playstation-5-slim',
-    name: 'PlayStation 5 Slim 1 TB',
-    price: 2399,
-    oldPrice: 2799,
-    rating: 4.9,
-    reviews: 412,
-    badge: 'Promocja',
-    short: 'Konsola z napędem Blu-ray, 2 pady',
-    icon: 'console',
-    description: 'Konsola Sony PlayStation 5 Slim 1 TB',
-    categoryId: 'konsole',
-    inStock: true,
-  },
-];
-
 export default function Header() {
   const [categories, setCategories] = useState<Category[]>([]);
+  const [promotions, setPromotions] = useState();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const promos = promoProducts;
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -63,6 +29,22 @@ export default function Header() {
     };
 
     fetchCategories();
+  }, []);
+
+  useEffect(() => {
+    fetch(`http://localhost:3001/api/promo`)
+      .then(response => {
+        if (!response.ok) throw new Error('Error retrieving promo products');
+        return response.json();
+      })
+      .then(data => {
+        setPromotions(data.slice(0, 4));
+        setLoading(false);
+      })
+      .catch(err => {
+        setError(err instanceof Error ? err.message : 'Unknown error');
+        setLoading(false);
+      });
   }, []);
 
   const prepareCategoryData = () => {
@@ -115,7 +97,7 @@ export default function Header() {
       <TopNav />
       <Search />
 
-      <PromoSlider items={promos} />
+      <PromoSlider items={promotions || []} />
 
       <nav className={styles.menu} aria-label="Menu główne">
         <input

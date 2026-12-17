@@ -2,13 +2,15 @@
 export interface Product {
   id: string;
   name: string;
+  brand: string;
   description: string;
   price: number;
   oldPrice?: number;
   rating: number;
   reviews: number;
   icon: string;
-  categoryId: string;
+  category: {name: string; slug: string};
+  subcategory: {name: string; slug: string};
   inStock: boolean;
 }
 
