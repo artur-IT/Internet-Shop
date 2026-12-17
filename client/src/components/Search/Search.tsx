@@ -1,33 +1,37 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import {useState} from 'react';
+import {Link} from 'react-router-dom';
 import styles from './Search.module.css';
 
 type ProductDetails = {
-  id: string
-  name: string
-  categorySlug: string
-  subCategorySlug: string
-}
+  id: string;
+  name: string;
+  categorySlug: string;
+  subCategorySlug: string;
+};
 
 export default function Search() {
   const [word, setWord] = useState('');
-  const [result, setResult] = useState<ProductDetails[]>([])
+  const [result, setResult] = useState<ProductDetails[]>([]);
 
   const handleInput = (phrase: string) => {
-    setWord(phrase)
+    setWord(phrase);
     fetch(`http://localhost:3001/api/search?q=${encodeURIComponent(phrase)}`)
-      .then((res) => {
+      .then(res => {
         if (!res.ok) throw new Error('Products not found');
-        return res.json()
+        return res.json();
       })
-      .then((res: ProductDetails[]) => setResult(res))
-  }
+      .then((res: ProductDetails[]) => setResult(res));
+  };
 
   return (
     <search>
       <div className={`container ${styles.inner}`}>
         <div className={styles.topRow}>
-          <a className={styles.logo} href="#/" aria-label="CompX — strona główna">
+          <a
+            className={styles.logo}
+            href="/"
+            aria-label="CompX — strona główna"
+          >
             <span className={styles.mark} aria-hidden="true">
               C
             </span>
@@ -49,14 +53,24 @@ export default function Search() {
                 placeholder="Szukaj: laptop, monitor, mysz…"
                 autoComplete="off"
                 value={word}
-                onChange={(e) => handleInput(e.target.value)}
+                onChange={e => handleInput(e.target.value)}
               />
             </form>
-            <div className={styles.filtered_products} style={{ display: `${word ? 'flex' : 'none'}` }}>
-              {word ? result?.map(el =>
-                <Link to={`/category/${el.categorySlug}/${el.subCategorySlug}/${el.id}`} key={el.id} onClick={() => setWord('')} >
-                  {el.name}
-                </Link>) : ""}
+            <div
+              className={styles.filtered_products}
+              style={{display: `${word ? 'flex' : 'none'}`}}
+            >
+              {word
+                ? result?.map(el => (
+                    <Link
+                      to={`/category/${el.categorySlug}/${el.subCategorySlug}/${el.id}`}
+                      key={el.id}
+                      onClick={() => setWord('')}
+                    >
+                      {el.name}
+                    </Link>
+                  ))
+                : ''}
             </div>
           </div>
 
@@ -69,5 +83,5 @@ export default function Search() {
         </div>
       </div>
     </search>
-  )
+  );
 }
