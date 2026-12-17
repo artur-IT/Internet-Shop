@@ -43,18 +43,13 @@ export default function Cart() {
 
   const saveCartLocalStorage = () => {
     let finallyCart: {}[] = [];
-    myCart?.forEach(el => {
-      el.quantity !== 0 ? finallyCart.push(el) : null;
-      // el.orderDate = new Date().toLocaleString('pl-PL', {
-      //   timeZone: 'Europe/Warsaw',
-      // });
-    });
-    finallyCart.push({
-      orderDate: new Date().toLocaleString('pl-PL', {
-        timeZone: 'Europe/Warsaw',
-      }),
+    myCart?.forEach(el => (el.quantity !== 0 ? finallyCart.push(el) : null));
+    const cartDate = new Date().toLocaleString('pl-PL', {
+      timeZone: 'Europe/Warsaw',
+      hour12: false,
     });
     localStorage.setItem('cart', JSON.stringify(finallyCart));
+    localStorage.setItem('cart-date', JSON.stringify(cartDate));
   };
 
   const applyCode = (event: React.FormEvent) => {

@@ -30,20 +30,20 @@ export default function OrderHistory() {
         console.log(err);
       });
   }, []);
-  console.log(orderHistory);
 
   if (error) return <NotFound info="Brak historii zamówień." />;
   if (!error && orderHistory.length === 0) return <p>Wczytywanie...</p>;
 
   return (
     <article className={styles.layout}>
-      <h2 style={{marginTop: 14}}>Historia Zamówień</h2>
+      <h4 style={{marginTop: 10, marginLeft: 10}}>Historia Zamówień</h4>
       {orderHistory.map((order: Order) => (
         <div key={order.id} className={styles.item}>
           <ul className={styles.order} aria-label={`Zamówienie ${order.id}`}>
             <div className={styles.itemHeader}>
               <div>Nazwa</div>
               <div style={{textAlign: 'center'}}>Ilość</div>
+              <div style={{textAlign: 'center'}}>Cena za 1 szt.</div>
               <div style={{textAlign: 'center'}}>Wartość</div>
             </div>
 
@@ -62,16 +62,21 @@ export default function OrderHistory() {
                 <div style={{margin: '0 auto'}}>
                   <p> {item.price} zł</p>
                 </div>
+                <div style={{margin: '0 auto'}}>
+                  <p> {item.price * item.quantity} zł</p>
+                </div>
               </li>
             ))}
 
             <div className={styles.orderFooter}>
-              <p>Zamówienie nr: {order.id}</p>
+              <p>Zamówienie: {order.id}</p>
               <p>z dnia: {order.orderDate}</p>
               <p
                 style={{
                   marginRight: 16,
                   textAlign: 'right',
+                  fontSize: 14,
+                  fontStyle: 'normal',
                 }}
               >
                 Razem:{' '}
