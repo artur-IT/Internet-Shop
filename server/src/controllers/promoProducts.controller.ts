@@ -3,9 +3,6 @@ import {categories} from '../../prisma/seed2';
 
 export function getPromoProducts(req: Request, res: Response) {
   const productsPromo = categories
-    // .flatMap(category =>
-    //   category.subcategories.flatMap(subcategory => subcategory.products),
-    // )
     .flatMap(category =>
       category.subcategories.flatMap(subcategory =>
         subcategory.products.map(product => ({

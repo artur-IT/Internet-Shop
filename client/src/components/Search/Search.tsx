@@ -26,7 +26,10 @@ export default function Search() {
   return (
     <search>
       <div className={`container ${styles.inner}`}>
-        <div className={styles.topRow}>
+        <div
+          className={styles.topRow}
+          aria-label="Twój ulubiony sklep komputerowy - Sprawdź dzisiejsze promocje dnia i wyprzedaże!"
+        >
           <a
             className={styles.logo}
             href="/"
