@@ -1,4 +1,5 @@
 // import {ButtonLink} from '../components/Button/Button';
+import {ButtonLink} from '../../components/Button/Button';
 import {PageHeader} from '../../components/PageHeader/PageHeader';
 import styles from './About.module.css';
 
@@ -114,9 +115,9 @@ export default function AboutPage() {
                   Odpowiadamy zwykle w ciągu kilku godzin w dni robocze.
                 </p>
               </div>
-              {/* <ButtonLink href="mailto:kontakt@compx.pl" variant="secondary">
+              <ButtonLink href="mailto:kontakt@compx.pl" variant="secondary">
                 Napisz do nas
-              </ButtonLink> */}
+              </ButtonLink>
             </div>
           </section>
         </div>
