@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import styles from './Welcome.module.css';
 import {ChevronRight, ProductGlyph} from '../Icons';
 import DealOfTheDay from '../DealOfTheDay/DealOfTheDay';
+import {ButtonLink} from '../Button/Button';
 
 type SaleProduct = {
   id: string;
@@ -53,12 +54,49 @@ export default function Welcome() {
           </p>
         ) : (
           <>
+            <section className={styles.welcome} aria-labelledby="welcome-title">
+              <p className={styles.eyebrow_header}>Sklep komputerowy</p>
+              <h1 className={styles.title} id="welcome-title">
+                Sprzęt, który po prostu działa
+              </h1>
+              <p className={styles.lead}>
+                CompX to niewielki sklep z komputerami, monitorami i
+                akcesoriami. Wybieramy konfiguracje, które mają sens — bez
+                zbędnych dodatków i bez marketingowego szumu. Doradzimy przy
+                wyborze i pomożemy po zakupie.
+              </p>
+
+              <div className={styles.actions}>
+                <ButtonLink href="/anbout" variant="secondary">
+                  O sklepie
+                </ButtonLink>
+              </div>
+
+              <dl className={styles.stats}>
+                <div className={styles.stat}>
+                  <dt>Produkty</dt>
+                  <dd>1 240</dd>
+                </div>
+                <div className={styles.stat}>
+                  <dt>Opinie</dt>
+                  <dd>4,8 / 5</dd>
+                </div>
+                <div className={styles.stat}>
+                  <dt>Wysyłka</dt>
+                  <dd>24 h</dd>
+                </div>
+              </dl>
+            </section>
+
             {sale.map(product => {
               return (
                 <article className={styles.saleItem} key={product.id}>
                   <div className={styles.copy}>
                     <span className={styles.eyebrow}>Wyprzedaż</span>
                     <h4>{product.name}</h4>
+                    <div className={styles.visual} aria-hidden="true">
+                      <ProductGlyph icon={product.icon} size={104} />
+                    </div>
                     <p className={styles.desc}>{product.description}</p>
 
                     <p className={styles.priceRow}>
@@ -77,17 +115,12 @@ export default function Welcome() {
                       )}
                     </p>
 
-                    <a
-                      className={styles.cta}
+                    <ButtonLink
                       href={`/category/${product.category.slug}/${product.subcategory.slug}/${product.id}`}
                     >
                       Zobacz ofertę
                       <ChevronRight size={16} />
-                    </a>
-                  </div>
-
-                  <div className={styles.visual} aria-hidden="true">
-                    <ProductGlyph icon={product.icon} size={104} />
+                    </ButtonLink>
                   </div>
                 </article>
               );
