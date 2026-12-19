@@ -92,35 +92,42 @@ export default function Welcome() {
               return (
                 <article className={styles.saleItem} key={product.id}>
                   <div className={styles.copy}>
-                    <span className={styles.eyebrow}>Wyprzedaż</span>
-                    <h4>{product.name}</h4>
+                    {product.oldPrice && (
+                      <span className={styles.saving}>
+                        -
+                        {Math.round(
+                          (1 - product.price / product.oldPrice) * 100,
+                        )}
+                        %
+                      </span>
+                    )}
+
                     <div className={styles.visual} aria-hidden="true">
                       <ProductGlyph icon={product.icon} size={104} />
                     </div>
-                    <p className={styles.desc}>{product.description}</p>
 
-                    <p className={styles.priceRow}>
-                      <span className={styles.price}>{product.price} zł</span>
-                      {product.oldPrice && (
-                        <s className={styles.oldPrice}>{product.oldPrice} zł</s>
-                      )}
-                      {product.oldPrice && (
-                        <span className={styles.saving}>
-                          -
-                          {Math.round(
-                            (1 - product.price / product.oldPrice) * 100,
-                          )}
-                          %
-                        </span>
-                      )}
-                    </p>
+                    <div className={styles.descriptionContainer}>
+                      <span className={styles.eyebrow}>Wyprzedaż</span>
+                      <h4>{product.name}</h4>
 
-                    <ButtonLink
-                      href={`/category/${product.category.slug}/${product.subcategory.slug}/${product.id}`}
-                    >
-                      Zobacz ofertę
-                      <ChevronRight size={16} />
-                    </ButtonLink>
+                      <p className={styles.desc}>{product.description}</p>
+
+                      <p className={styles.priceRow}>
+                        <span className={styles.price}>{product.price} zł</span>
+                        {product.oldPrice && (
+                          <s className={styles.oldPrice}>
+                            {product.oldPrice} zł
+                          </s>
+                        )}
+                      </p>
+
+                      <ButtonLink
+                        href={`/category/${product.category.slug}/${product.subcategory.slug}/${product.id}`}
+                      >
+                        Zobacz ofertę
+                        <ChevronRight size={16} />
+                      </ButtonLink>
+                    </div>
                   </div>
                 </article>
               );
