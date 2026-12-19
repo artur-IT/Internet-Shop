@@ -1,12 +1,16 @@
+import type {ReactNode} from 'react';
 import styles from './PageHeader.module.css';
 
-type Crumb = { label: string; href?: string };
+type Crumb = {label: string; href?: string};
 
 type PageHeaderProps = {
+  title: string;
+  lead?: string;
   crumbs?: Crumb[];
+  actions?: ReactNode;
 };
 
-export function PageHeader({ crumbs }: PageHeaderProps) {
+export function PageHeader({title, lead, crumbs, actions}: PageHeaderProps) {
   return (
     <div className={styles.header}>
       {crumbs && crumbs.length > 0 && (
@@ -24,6 +28,14 @@ export function PageHeader({ crumbs }: PageHeaderProps) {
           </ol>
         </nav>
       )}
+
+      <div className={styles.row}>
+        <div>
+          <h1 className={styles.title}>{title}</h1>
+          {lead && <p className={styles.lead}>{lead}</p>}
+        </div>
+        {actions && <div className={styles.actions}>{actions}</div>}
+      </div>
     </div>
   );
 }

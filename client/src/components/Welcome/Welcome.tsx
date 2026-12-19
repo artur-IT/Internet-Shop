@@ -67,7 +67,7 @@ export default function Welcome() {
               </p>
 
               <div className={styles.actions}>
-                <ButtonLink href="/anbout" variant="secondary">
+                <ButtonLink href="/about" variant="secondary">
                   O sklepie
                 </ButtonLink>
               </div>
