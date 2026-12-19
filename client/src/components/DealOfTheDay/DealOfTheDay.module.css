@@ -1,0 +1,138 @@
+.container {
+  display: flex;
+  margin: 0 auto;
+}
+
+.hit {
+  display: flex;
+}
+
+.saleItem {
+  display: flex;
+  padding: 1rem;
+  text-align: center;
+  background: linear-gradient(135deg, #2563eb 0%, #ffffff 100%);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 3px var(--space-2);
+  background-color: rgb(255, 251, 0);
+  color: var(--color-accent-text);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  animation: pulse 2s infinite;
+}
+
+.desc {
+  color: #000;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.priceRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-1);
+}
+
+.price {
+  font-size: 28px;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.oldPrice {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.priceRowDiscount {
+  display: flex;
+  gap: 10px;
+}
+
+.saving {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-accent-text);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.cta:hover {
+  background-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+.visual {
+  display: none;
+  position: relative;
+  place-items: center;
+  height: 176px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+      circle at 70% 20%,
+      var(--color-accent-soft),
+      transparent 60%
+    ),
+    var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 601px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .aside {
+    display: flex;
+  }
+
+  .sale {
+    flex-direction: row;
+  }
+}

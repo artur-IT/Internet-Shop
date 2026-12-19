@@ -4,6 +4,7 @@ import categoryRoutes from './routes/category.routes';
 import productsRoutes from './routes/products.routes';
 import promoRoutes from './routes/promoProducts.routes';
 import saleRoutes from './routes/saleProducts.routes';
+import hitRoutes from './routes/hitProducts.routes';
 import searchRoutes from './routes/search.routes';
 import cartRoutes from './routes/cart.routes';
 import orderRoutes from './routes/order-history.routes';
@@ -32,6 +33,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/promo', promoRoutes);
 app.use('/api/sale', saleRoutes);
+app.use('/api/hit', hitRoutes);
 
 app.listen(serverPort, () => {
   console.log(`Server is running on port ${serverPort}`);

@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import styles from './Welcome.module.css';
 import {ChevronRight, ProductGlyph} from '../Icons';
+import DealOfTheDay from '../DealOfTheDay/DealOfTheDay';
 
 type SaleProduct = {
   id: string;
@@ -20,7 +21,7 @@ export default function Welcome() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3001/api/sale`)
+    fetch(`http://localhost:3001/api/hit`)
       .then(response => {
         if (!response.ok) throw new Error('Error retrieving sale products');
         return response.json();
@@ -41,7 +42,9 @@ export default function Welcome() {
 
   return (
     <section className={styles.container}>
-      <section className={styles.aside}>Deal of the day!</section>
+      <section className={styles.aside}>
+        <DealOfTheDay />
+      </section>
 
       <section className={styles.sale}>
         {!sale || sale.length === 0 ? (
