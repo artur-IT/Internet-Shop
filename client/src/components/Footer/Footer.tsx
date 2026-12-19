@@ -41,7 +41,7 @@ export default function Footer() {
           <h2 className={styles.heading}>Informacje</h2>
           <ul className={styles.list}>
             <li>
-              <a className={styles.link} href="#/o-nas">
+              <a className={styles.link} href="/about">
                 O sklepie
               </a>
             </li>
