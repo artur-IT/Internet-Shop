@@ -92,7 +92,7 @@ export default function AboutPage() {
                 <dl className={styles.hoursList}>
                   <div>
                     <dt>pon.–pt.</dt>
-                    <dd>8:00–18:00</dd>
+                    <dd>9:00–17:00</dd>
                   </div>
                   <div>
                     <dt>sobota</dt>
