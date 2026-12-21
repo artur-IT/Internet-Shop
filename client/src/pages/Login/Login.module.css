@@ -24,6 +24,12 @@ form {
   width: 100%;
 }
 
+form input {
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
 .buttons {
   display: flex;
   justify-content: center;
@@ -44,7 +50,7 @@ form {
   margin: 0 auto;
   margin-top: 6px;
   padding: 4px 8px;
-  background-color: #2563eb;
+  background-color: #444;
   border-radius: 10px;
   color: #fff;
 }

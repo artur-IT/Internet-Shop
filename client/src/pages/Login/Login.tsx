@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import styles from '../Login/Login.module.css';
 import {Button, ButtonLink} from '../../components/Button/Button';
-import {Link} from 'react-router-dom';
+import {useToast} from '../../components/Toast/ToastProvider';
 
 export default function Login() {
   const [login, setLogin] = useState('');
@@ -10,9 +10,12 @@ export default function Login() {
   const [error, setError] = useState('');
   const [isResetPass, setIsResetPass] = useState(false);
 
+  const {push} = useToast();
+
   const forgotPass = () => {
-    alert(
-      'Podaj adres email. Jeśli jest w naszej bazazie to wyślemy na niego link do resetu hasła',
+    push(
+      'Podaj adres email. Jeśli jest w naszej bazazie to wyślemy na niego link do resetu hasła.',
+      'info',
     );
     setIsResetPass(true);
   };
@@ -90,7 +93,10 @@ export default function Login() {
               <button
                 className={styles.buttonReset}
                 onClick={() => {
-                  alert('Wysłaliśmy instrukcję resetu nasła na podany email.');
+                  push(
+                    'DEMO - Nie wysłaliśmy instrukcji resetu hasła na podany email.',
+                    'success',
+                  );
                   setIsResetPass(false);
                 }}
               >
@@ -100,7 +106,17 @@ export default function Login() {
           ) : (
             ''
           )}
-          <Link to={'/'}>Załóż konto</Link>
+          <a
+            href="#"
+            onClick={() => {
+              push(
+                'To jest wersja DEMO sklepu. Brak możliwości zakładania kont.',
+                'error',
+              );
+            }}
+          >
+            Załóż konto
+          </a>
         </div>
       </form>
     </section>
