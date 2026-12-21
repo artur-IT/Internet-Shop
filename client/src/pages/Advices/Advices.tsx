@@ -13,19 +13,6 @@ export default function Advices() {
     Array<{id: string; title: string}>
   >([]);
 
-  //   useEffect(() => {
-  //     fetch(`http://localhost:3001/api/advices/${slug}`)
-  //       .then(res => {
-  //         if (!res.ok) throw new Error('Post not found');
-  //         return res.json();
-  //       })
-  //       .then(data => setPost(data))
-  //       .catch(err => {
-  //         setError(true);
-  //         console.log(err);
-  //       });
-  //   }, [slug]);
-
   useEffect(() => {
     fetch(`http://localhost:3001/api/advices`)
       .then(res => {
@@ -69,11 +56,9 @@ export default function Advices() {
             .filter(el => el.id !== slug)
             .map(value => (
               <li className={styles.value} key={value.id}>
-                <p className={styles.valueText}>
-                  <Link className={styles.postLink} to={`/advices/${value.id}`}>
-                    {value.title}
-                  </Link>
-                </p>
+                <Link className={styles.postLink} to={`/advices/${value.id}`}>
+                  {value.title}
+                </Link>
               </li>
             ))}
         </ul>
