@@ -1,10 +1,21 @@
-import { useState } from 'react';
+import {useState} from 'react';
+import styles from '../Login/Login.module.css';
+import {Button, ButtonLink} from '../../components/Button/Button';
+import {Link} from 'react-router-dom';
 
 export default function Login() {
   const [login, setLogin] = useState('');
-  const [isLogged, setIsLogged] = useState(false)
+  const [isLogged, setIsLogged] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isResetPass, setIsResetPass] = useState(false);
+
+  const forgotPass = () => {
+    alert(
+      'Podaj adres email. Jeśli jest w naszej bazazie to wyślemy na niego link do resetu hasła',
+    );
+    setIsResetPass(true);
+  };
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
@@ -17,15 +28,15 @@ export default function Login() {
         },
         body: JSON.stringify({
           email: login,
-          password: password
-        })
+          password: password,
+        }),
       });
 
       const data = await response.json();
 
       if (response.ok) {
         localStorage.setItem('token', data.token);
-        setIsLogged(true)
+        setIsLogged(true);
       } else {
         setError(data.message || 'Nieprawidłowy email lub hasło');
       }
@@ -35,27 +46,63 @@ export default function Login() {
     }
   };
 
-  if (isLogged) return <p>Użytkownik zalogowany.</p>
+  if (isLogged) return <p>Użytkownik zalogowany.</p>;
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Logowanie</h2>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      <input
-        type="email"
-        placeholder="email"
-        value={login}
-        onChange={(e) => setLogin(e.target.value)}
-        required
-      />
-      <input
-        type="password"
-        placeholder="Hasło"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        required
-      />
-      <button type="submit">Zaloguj się</button>
-    </form>
+    <section className={styles.container}>
+      <form onSubmit={handleSubmit}>
+        <h2>Logowanie</h2>
+        {error && <p style={{color: 'red'}}>{error}</p>}
+        <label>Email</label>
+        <input
+          type="email"
+          placeholder="email"
+          value={login}
+          onChange={e => setLogin(e.target.value)}
+          required
+        />
+        <label>Hasło</label>
+        <input
+          type="password"
+          placeholder="hasło"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+          required
+        />
+        <div className={styles.buttons}>
+          <ButtonLink href={'/'} variant="secondary">
+            Anuluj
+          </ButtonLink>
+          <Button type="submit">Zaloguj</Button>
+        </div>
+        <div className={styles.links}>
+          <button onClick={forgotPass}>Przypomnij hasło</button>
+          {isResetPass ? (
+            <div className={styles.resetContainer}>
+              <label>Podaj email do resetu hasła:</label>
+              <input
+                type="email"
+                placeholder="email"
+                value={login}
+                onChange={e => setLogin(e.target.value)}
+                required
+              />
+              <button
+                className={styles.buttonReset}
+                onClick={() => {
+                  alert('Wysłaliśmy instrukcję resetu nasła na podany email.');
+                  setIsResetPass(false);
+                }}
+              >
+                Resetuj hasło
+              </button>
+            </div>
+          ) : (
+            ''
+          )}
+          <Link to={'/'}>Załóż konto</Link>
+        </div>
+      </form>
+    </section>
   );
-};
+}
