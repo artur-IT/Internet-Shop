@@ -33,7 +33,7 @@ export default function Footer() {
                 kontakt@compx.pl
               </a>
             </li>
-            <li className={styles.muted}>pon.–pt. 8:00–18:00</li>
+            <li className={styles.muted}>pon.–pt. 9:00–17:00</li>
           </ul>
         </div>
 

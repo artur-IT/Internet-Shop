@@ -3,7 +3,8 @@ import styles from './Welcome.module.css';
 import {ChevronRight, ProductGlyph} from '../Icons';
 import DealOfTheDay from '../DealOfTheDay/DealOfTheDay';
 import {ButtonLink} from '../Button/Button';
-import Advices from '../Advices/Advices';
+import Advices from '../AdvicesShort/AdvicesShort';
+import AdvicesShort from '../AdvicesShort/AdvicesShort';
 
 type SaleProduct = {
   id: string;
@@ -136,7 +137,7 @@ export default function Welcome() {
           </>
         )}
 
-        <Advices />
+        <AdvicesShort />
       </section>
     </section>
   );
