@@ -13,16 +13,30 @@ export default function Login({setShowLogin}: Props) {
   const {login, error} = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [resetEmail, setResetEmail] = useState('');
   const [isResetPass, setIsResetPass] = useState(false);
   const {push} = useToast();
   const navigate = useNavigate();
 
   const forgotPass = () => {
     push(
-      'Podaj adres email. Jeśli jest w naszej bazazie to wyślemy na niego link do resetu hasła.',
+      'Podaj adres email. Jeśli jest w naszej bazie to wyślemy na niego link do resetu hasła.',
       'info',
     );
     setIsResetPass(true);
+  };
+
+  const handleReset = () => {
+    if (!resetEmail) {
+      push('Podaj adres email', 'error');
+      return;
+    }
+    setResetEmail(resetEmail);
+    setIsResetPass(false);
+    push(
+      'DEMO - Nie wysłaliśmy instrukcji resetu hasła na podany email.',
+      'success',
+    );
   };
 
   const handleSubmit = async (e: any) => {
@@ -74,17 +88,13 @@ export default function Login({setShowLogin}: Props) {
           {isResetPass ? (
             <div className={styles.resetContainer}>
               <label>Podaj email do resetu hasła</label>
-              <input type="email" placeholder="email" required />
-              <button
-                className={styles.buttonReset}
-                onClick={() => {
-                  push(
-                    'DEMO - Nie wysłaliśmy instrukcji resetu hasła na podany email.',
-                    'success',
-                  );
-                  setIsResetPass(false);
-                }}
-              >
+              <input
+                type="email"
+                placeholder="email"
+                onChange={e => setResetEmail(e.target.value)}
+                required
+              />
+              <button className={styles.buttonReset} onClick={handleReset}>
                 Resetuj hasło
               </button>
             </div>

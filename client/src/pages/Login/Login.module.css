@@ -1,7 +1,7 @@
 .container {
   position: absolute;
-  top: 5%;
-  left: 55%;
+  top: 35px;
+  right: 50px;
   display: flex;
   justify-content: center;
   width: 300px;
@@ -69,6 +69,7 @@ form input {
 
 @media (min-width: 350px) and (max-width: 700px) {
   .container {
-    left: 30%;
+    top: 40px;
+    right: 0;
   }
 }
