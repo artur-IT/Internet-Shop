@@ -8,21 +8,6 @@ import {useCart} from '../../context/CartContext';
 export function TopNav() {
   const path = useRoute();
   const {cartCounter} = useCart();
-
-  const links = [
-    {
-      to: '/cart',
-      label: 'Koszyk',
-      icon: <CartIcon size={18} />,
-      count: cartCounter,
-    },
-    {to: '/login', label: 'Zaloguj', icon: <UserIcon size={18} />},
-    {
-      to: '/order-history',
-      label: 'Historia zamówień',
-      icon: <OrdersIcon size={18} />,
-    },
-  ];
   const {theme, toggle} = useTheme();
 
   return (
@@ -31,23 +16,45 @@ export function TopNav() {
         <p className={styles.note}>Darmowa dostawa od 500 zł · zwrot 30 dni</p>
 
         <nav className={styles.links} aria-label="Konto i koszyk">
-          {links.map(({to, label, icon, count}) => (
-            <Link
-              key={to}
-              to={to}
-              className={`${styles.link} ${isActive(path, to) ? styles.active : ''}`}
-              aria-current={isActive(path, to) ? 'page' : undefined}
-              aria-label={count ? `${label}, ${count} produkty` : undefined}
-            >
-              <span className={styles.icon}>{icon}</span>
-              <span className={styles.label}>{label}</span>
-              {count ? (
-                <span className={styles.badge} aria-hidden="true">
-                  {count}
-                </span>
-              ) : null}
-            </Link>
-          ))}
+          <Link
+            to={'/cart'}
+            className={`${styles.link} ${isActive(path, '/cart') ? styles.active : ''}`}
+            aria-current={isActive(path, '/cart') ? 'page' : undefined}
+            aria-label={
+              cartCounter ? `Koszyk ${cartCounter} produkty` : undefined
+            }
+          >
+            <span className={styles.icon}>
+              {' '}
+              <CartIcon size={18} />{' '}
+            </span>
+            <span className={styles.label}>Koszyk</span>
+            <span className={styles.badge} aria-hidden="true">
+              {cartCounter}
+            </span>
+          </Link>
+          <Link
+            to={'/login'}
+            className={`${styles.link} ${isActive(path, '/login') ? styles.active : ''}`}
+            aria-current={isActive(path, '/login') ? 'page' : undefined}
+          >
+            <span className={styles.icon}>
+              {' '}
+              <UserIcon size={18} />{' '}
+            </span>
+            <span className={styles.label}>Zaloguj</span>
+          </Link>
+          <Link
+            to={'/order-history'}
+            className={`${styles.link} ${isActive(path, '/order-history') ? styles.active : ''}`}
+            aria-current={isActive(path, '/order-history') ? 'page' : undefined}
+          >
+            <span className={styles.icon}>
+              {' '}
+              <OrdersIcon size={18} />{' '}
+            </span>
+            <span className={styles.label}> Historia zamówień </span>
+          </Link>
 
           <span className={styles.divider} aria-hidden="true" />
 

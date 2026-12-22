@@ -2,10 +2,12 @@ import {useState} from 'react';
 import styles from '../Login/Login.module.css';
 import {Button, ButtonLink} from '../../components/Button/Button';
 import {useToast} from '../../components/Toast/ToastProvider';
+import {useAuth} from '../../context/AuthContext';
 
 export default function Login() {
-  const [login, setLogin] = useState('');
-  const [isLogged, setIsLogged] = useState(false);
+  const {login, logout, isLogged} = useAuth();
+
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isResetPass, setIsResetPass] = useState(false);
@@ -22,34 +24,36 @@ export default function Login() {
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-    setError('');
-    try {
-      const response = await fetch('http://localhost:3001/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: login,
-          password: password,
-        }),
-      });
+    const userEmail = e.target.email.value;
+    const userPass = e.target.password.value;
+    login({email: userEmail, password: userPass});
+    if (!isLogged) return push('Zły email lub hasło', 'error');
+    if (isLogged) return push('Użytkownik zalogowany', 'success');
 
-      const data = await response.json();
+    //   try {
+    //     const response = await fetch('http://localhost:3001/api/auth/login', {
+    //       method: 'POST',
+    //       headers: {
+    //         'Content-Type': 'application/json',
+    //       },
+    //       body: JSON.stringify({
+    //         email: login,
+    //         password: password,
+    //       }),
+    //     });
 
-      if (response.ok) {
-        localStorage.setItem('token', data.token);
-        setIsLogged(true);
-      } else {
-        setError(data.message || 'Nieprawidłowy email lub hasło');
-      }
-    } catch (err) {
-      setError('Błąd połączenia z serwerem');
-      console.error(err);
-    }
+    //     const data = await response.json();
+
+    //     if (response.ok) {
+    //       localStorage.setItem('token', data.token);
+    //     } else {
+    //       setError(data.message || 'Nieprawidłowy email lub hasło');
+    //     }
+    //   } catch (err) {
+    //     setError('Błąd połączenia z serwerem');
+    //     console.error(err);
+    //   }
   };
-
-  if (isLogged) return <p>Użytkownik zalogowany.</p>;
 
   return (
     <section className={styles.container}>
@@ -58,14 +62,16 @@ export default function Login() {
         {error && <p style={{color: 'red'}}>{error}</p>}
         <label>Email</label>
         <input
+          name="email"
           type="email"
           placeholder="email"
-          value={login}
-          onChange={e => setLogin(e.target.value)}
+          value={email}
+          onChange={e => setEmail(e.target.value)}
           required
         />
         <label>Hasło</label>
         <input
+          name="password"
           type="password"
           placeholder="hasło"
           value={password}
@@ -82,12 +88,12 @@ export default function Login() {
           <button onClick={forgotPass}>Przypomnij hasło</button>
           {isResetPass ? (
             <div className={styles.resetContainer}>
-              <label>Podaj email do resetu hasła:</label>
+              <label>Podaj email do resetu hasła</label>
               <input
                 type="email"
                 placeholder="email"
-                value={login}
-                onChange={e => setLogin(e.target.value)}
+                // value={login}
+                // onChange={e => setLogin(e.target.value)}
                 required
               />
               <button

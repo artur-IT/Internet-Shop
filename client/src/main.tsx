@@ -12,6 +12,7 @@ import Category from './components/Category/Category.tsx';
 import About from './pages/About/About.tsx';
 import ProductsList from './pages/ProductsList/ProductsList.tsx';
 import OrderHistory from './pages/OrderHistory/OrderHistory.tsx';
+import {AuthProvider} from './context/AuthContext.tsx';
 import {ToastProvider} from './components/Toast/ToastProvider.tsx';
 import ProductPage from './pages/ProductPage/ProductPage.tsx';
 import {CartProvider} from './context/CartContext.tsx';
@@ -24,43 +25,45 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <CartProvider>
-      <ToastProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Home />}>
-              <Route path="/category/:slug" element={<Category />} />
-              <Route
-                path="/category/:categorySlug/:subSlug"
-                element={<ProductsList />}
-              />
-              <Route
-                path="/category/:categorySlug/:subSlug/:prodSlug"
-                element={<ProductPage />}
-              />
-              <Route path="/about" element={<About />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/order-history" element={<OrderHistory />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/advices/:slug" element={<Advices />} />
-              {/* Grupa tras chronionych */}
-              {/* <Route element={<ProtectedRoute />}>
+    <AuthProvider>
+      <CartProvider>
+        <ToastProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Home />}>
+                <Route path="/category/:slug" element={<Category />} />
+                <Route
+                  path="/category/:categorySlug/:subSlug"
+                  element={<ProductsList />}
+                />
+                <Route
+                  path="/category/:categorySlug/:subSlug/:prodSlug"
+                  element={<ProductPage />}
+                />
+                <Route path="/about" element={<About />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/order-history" element={<OrderHistory />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/advices/:slug" element={<Advices />} />
+                {/* Grupa tras chronionych */}
+                {/* <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
           </Route> */}
-            </Route>
-            <Route
-              path="*"
-              element={
-                <NotFound info="Pod tym adresem nie ma żadnej strony." />
-              }
-            />
-          </Routes>
-        </BrowserRouter>
-      </ToastProvider>
-    </CartProvider>
+              </Route>
+              <Route
+                path="*"
+                element={
+                  <NotFound info="Pod tym adresem nie ma żadnej strony." />
+                }
+              />
+            </Routes>
+          </BrowserRouter>
+        </ToastProvider>
+      </CartProvider>
+    </AuthProvider>
   </StrictMode>,
 );
