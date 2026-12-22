@@ -1,16 +1,21 @@
 import {useState} from 'react';
 import styles from '../Login/Login.module.css';
-import {Button, ButtonLink} from '../../components/Button/Button';
+import {Button} from '../../components/Button/Button';
 import {useToast} from '../../components/Toast/ToastProvider';
+import {useAuth} from '../../context/AuthContext';
+import {useNavigate} from 'react-router-dom';
 
-export default function Login() {
-  const [login, setLogin] = useState('');
-  const [isLogged, setIsLogged] = useState(false);
+type Props = {
+  setShowLogin: (value: boolean) => void;
+};
+
+export default function Login({setShowLogin}: Props) {
+  const {login, error} = useAuth();
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
   const [isResetPass, setIsResetPass] = useState(false);
-
   const {push} = useToast();
+  const navigate = useNavigate();
 
   const forgotPass = () => {
     push(
@@ -22,50 +27,35 @@ export default function Login() {
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-    setError('');
-    try {
-      const response = await fetch('http://localhost:3001/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: login,
-          password: password,
-        }),
-      });
+    const userEmail = e.target.email.value;
+    const userPass = e.target.password.value;
 
-      const data = await response.json();
-
-      if (response.ok) {
-        localStorage.setItem('token', data.token);
-        setIsLogged(true);
-      } else {
-        setError(data.message || 'Nieprawidłowy email lub hasło');
-      }
-    } catch (err) {
-      setError('Błąd połączenia z serwerem');
-      console.error(err);
+    const checkLogin = login({email: userEmail, password: userPass});
+    if (checkLogin === false) {
+      push(error, 'error');
+    } else {
+      push('Użytkownik zalogowany', 'success');
+      setShowLogin(false);
+      navigate('/');
     }
   };
-
-  if (isLogged) return <p>Użytkownik zalogowany.</p>;
 
   return (
     <section className={styles.container}>
       <form onSubmit={handleSubmit}>
         <h2>Logowanie</h2>
-        {error && <p style={{color: 'red'}}>{error}</p>}
         <label>Email</label>
         <input
+          name="email"
           type="email"
           placeholder="email"
-          value={login}
-          onChange={e => setLogin(e.target.value)}
+          value={email}
+          onChange={e => setEmail(e.target.value)}
           required
         />
         <label>Hasło</label>
         <input
+          name="password"
           type="password"
           placeholder="hasło"
           value={password}
@@ -73,23 +63,18 @@ export default function Login() {
           required
         />
         <div className={styles.buttons}>
-          <ButtonLink href={'/'} variant="secondary">
+          <Button onClick={() => setShowLogin(false)} variant="secondary">
             Anuluj
-          </ButtonLink>
+          </Button>
           <Button type="submit">Zaloguj</Button>
         </div>
+
         <div className={styles.links}>
           <button onClick={forgotPass}>Przypomnij hasło</button>
           {isResetPass ? (
             <div className={styles.resetContainer}>
-              <label>Podaj email do resetu hasła:</label>
-              <input
-                type="email"
-                placeholder="email"
-                value={login}
-                onChange={e => setLogin(e.target.value)}
-                required
-              />
+              <label>Podaj email do resetu hasła</label>
+              <input type="email" placeholder="email" required />
               <button
                 className={styles.buttonReset}
                 onClick={() => {
