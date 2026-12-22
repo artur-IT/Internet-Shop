@@ -5,7 +5,6 @@ import {BrowserRouter, Route, Routes} from 'react-router-dom';
 import Home from './pages/Home/Home.tsx';
 import Contact from './pages/Contact/Contact.tsx';
 import NotFound from './components/NotFound.tsx';
-import Login from './pages/Login/Login.tsx';
 import Register from './components/Register/Register.tsx';
 import Cart from './pages/Cart/Cart.tsx';
 import Category from './components/Category/Category.tsx';
@@ -43,7 +42,6 @@ createRoot(rootElement).render(
                 <Route path="/about" element={<About />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/order-history" element={<OrderHistory />} />
-                <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/advices/:slug" element={<Advices />} />

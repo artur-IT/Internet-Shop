@@ -1,17 +1,18 @@
 import React, {createContext, useContext, useState} from 'react';
 
 interface User {
+  name?: string;
   email: string;
   password: string;
 }
 
-const userDemo = {email: 'test@ok.pl', password: 'pass'};
+const userDemo = {name: 'Artur', email: 'test@ok.pl', password: 'pass'};
 
 const AuthContext = createContext<{
   user: User | null;
   isLogged: boolean;
   error: string;
-  login: (userData: User) => void;
+  login: (userData: User) => boolean;
   logout: () => void;
 } | null>(null);
 
@@ -27,12 +28,12 @@ export const AuthProvider: React.FC<{children: React.ReactNode}> = ({
       userData.email === userDemo.email &&
       userData.password === userDemo.password
     ) {
-      setUser(userData);
+      setUser({...userData, name: userDemo.name});
       setIsLogged(true);
-      window.location.replace('/');
+      return true;
     } else {
       setError('Zły email lub hasło');
-      return error;
+      return false;
     }
   };
 
