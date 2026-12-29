@@ -30,6 +30,13 @@
   text-align: center;
 }
 
+.content > ol {
+  padding-left: 10px;
+}
+.content > ul {
+  padding-left: 10px;
+}
+
 .content > ul > li {
   padding: 0;
   text-indent: 0;
