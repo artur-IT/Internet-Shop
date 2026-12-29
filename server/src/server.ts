@@ -11,6 +11,7 @@ import orderRoutes from './routes/order-history.routes';
 import authRoutes from './routes/auth.routes';
 import ordersRoutes from './routes/order-history.routes';
 import advicesRoutes from './routes/advices.routes';
+import documentsRoutes from './routes/documents.routes';
 
 const app = express();
 require('dotenv').config();
@@ -36,6 +37,7 @@ app.use('/api/promo', promoRoutes);
 app.use('/api/sale', saleRoutes);
 app.use('/api/hit', hitRoutes);
 app.use('/api/advices', advicesRoutes);
+app.use('/api/documents', documentsRoutes);
 
 app.listen(serverPort, () => {
   console.log(`Server is running on port ${serverPort}`);

@@ -1,3 +1,4 @@
+import {Link} from 'react-router-dom';
 import styles from './Footer.module.css';
 
 export default function Footer() {
@@ -41,24 +42,24 @@ export default function Footer() {
           <h2 className={styles.heading}>Informacje</h2>
           <ul className={styles.list}>
             <li>
-              <a className={styles.link} href="/about">
+              <Link className={styles.link} to="/about">
                 O sklepie
-              </a>
+              </Link>
             </li>
             <li>
-              <a className={styles.link} href="#/regulamin">
+              <Link className={styles.link} to="/documents/regulamin">
                 Regulamin
-              </a>
+              </Link>
             </li>
             <li>
-              <a className={styles.link} href="#/reklamacje">
+              <Link className={styles.link} to="/documents/reklamacje">
                 Reklamacje i zwroty
-              </a>
+              </Link>
             </li>
             <li>
-              <a className={styles.link} href="#/prywatnosc">
+              <Link className={styles.link} to="/documents/prywatnosc">
                 Polityka prywatności
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
