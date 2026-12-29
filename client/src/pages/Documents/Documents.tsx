@@ -19,6 +19,11 @@ export default function Documents() {
       })
       .then(data => {
         setDoc(data);
+        window.scrollTo({
+          top: 100,
+          left: 100,
+          behavior: 'smooth',
+        });
       })
       .catch(err => {
         setError(true);
