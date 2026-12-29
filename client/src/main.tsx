@@ -16,6 +16,7 @@ import {ToastProvider} from './components/Toast/ToastProvider.tsx';
 import ProductPage from './pages/ProductPage/ProductPage.tsx';
 import {CartProvider} from './context/CartContext.tsx';
 import Advices from './pages/Advices/Advices.tsx';
+import Documents from './pages/Documents/Documents.tsx';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -45,6 +46,7 @@ createRoot(rootElement).render(
                 <Route path="/register" element={<Register />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/advices/:slug" element={<Advices />} />
+                <Route path="/documents/:slug" element={<Documents />} />
                 {/* Grupa tras chronionych */}
                 {/* <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
