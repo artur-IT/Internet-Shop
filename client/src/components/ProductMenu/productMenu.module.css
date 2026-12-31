@@ -25,11 +25,13 @@ nav.menu {
   letter-spacing: 0.5px;
   font-weight: 600;
   text-align: center;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .menu__link:hover,
-.menu__item:focus-within>.menu__link {
+.menu__item:focus-within > .menu__link {
   color: #1a73e8;
   background: #f5f8ff;
 }
@@ -48,11 +50,14 @@ nav.menu {
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
 }
 
-.menu__item:hover>.submenu,
-.menu__item:focus-within>.submenu {
+.menu__item:hover > .submenu,
+.menu__item:focus-within > .submenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -65,7 +70,10 @@ nav.menu {
   text-decoration: none;
   font-size: 14px;
   border-top: 1px solid #f0f0f0;
-  transition: color 0.15s ease, background 0.15s ease, padding-left 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    padding-left 0.15s ease;
 }
 
 .submenu__link:hover {
@@ -99,7 +107,6 @@ nav.menu {
     align-items: center;
     justify-content: flex-end;
     padding: 0 20px;
-
   }
 
   .menu__hamburger {
@@ -117,18 +124,20 @@ nav.menu {
     width: 24px;
     height: 2px;
     background: #222;
-    transition: transform 0.25s ease, opacity 0.25s ease;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
   }
 
-  .menu__toggle:checked~.menu__hamburger span:nth-child(1) {
+  .menu__toggle:checked ~ .menu__hamburger span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
   }
 
-  .menu__toggle:checked~.menu__hamburger span:nth-child(2) {
+  .menu__toggle:checked ~ .menu__hamburger span:nth-child(2) {
     opacity: 0;
   }
 
-  .menu__toggle:checked~.menu__hamburger span:nth-child(3) {
+  .menu__toggle:checked ~ .menu__hamburger span:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
   }
 
@@ -138,12 +147,15 @@ nav.menu {
     overflow: hidden;
     transition: max-height 0.35s ease;
     margin-top: 44px;
+    margin-left: -20px;
+    padding: 0;
   }
 
-  .menu__toggle:checked~.menu__list {
+  .menu__toggle:checked ~ .menu__list {
     max-height: 1000px;
     margin-left: -20px;
     border: 1px solid #999;
+    padding: 0;
   }
 
   .menu__item {
@@ -156,7 +168,7 @@ nav.menu {
 
   .menu__link {
     text-align: left;
-    padding: 8px
+    padding: 8px;
   }
 
   .submenu {
@@ -170,7 +182,7 @@ nav.menu {
     border: none;
   }
 
-  .menu__item:focus-within>.submenu {
+  .menu__item:focus-within > .submenu {
     display: block;
   }
 
