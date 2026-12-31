@@ -3,14 +3,14 @@ import {Link, useParams} from 'react-router-dom';
 import NotFound from '../../components/NotFound';
 import styles from './Advices.module.css';
 
-type PostTypes = {id: string; title: string; text: string};
+type PostTypes = {id: string; title: string; text: string; postDate: string};
 
 export default function Advices() {
   const {slug} = useParams();
   const [error, setError] = useState(false);
   const [post, setPost] = useState<PostTypes | null>(null);
   const [otherPosts, setOtherPosts] = useState<
-    Array<{id: string; title: string}>
+    Array<{id: string; title: string; postDate: string}>
   >([]);
 
   useEffect(() => {
@@ -44,6 +44,7 @@ export default function Advices() {
         <article className={styles.content} key={post.id}>
           <h4>{post.title}</h4>
           <p>{post.text}</p>
+          <p className={styles.postDate}>Data publikacji: {post.postDate}</p>
         </article>
       </section>
 
