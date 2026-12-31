@@ -6,6 +6,8 @@
 
 .inner {
   display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
   gap: var(--space-5);
   padding-block: var(--space-6);
 }
@@ -83,13 +85,14 @@
 
 @media (min-width: 601px) {
   .inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr;
   }
 }
 
 @media (min-width: 1025px) {
   .inner {
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     gap: var(--space-6);
     padding-block: var(--space-7);
   }

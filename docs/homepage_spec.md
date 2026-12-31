@@ -41,10 +41,6 @@ Każda sekcja zawiera rozwijane menu zawierające przykładowe podkategorie, kt�
 
 7. Siódmy wiersz to mapa strony zawierająca 4 kolumny:
 
-- "Obsługa klienta",
-  - "Płatności i dostawy",
-  - "Polityka prywatności",
-  - "Warunki korzystania z serwisu",
 - "Informacje"
   - "O nas",
   - "Kontakt",
@@ -56,12 +52,9 @@ Każda sekcja zawiera rozwijane menu zawierające przykładowe podkategorie, kt�
   - telefon,
   - email,
   - godziny otwarcia,
-  - sposoby płatności,
-  - sposoby dostawy,
 - "Masz pytania?:
   - "Telefon",
   - "Email",
-  - "Chat",
   - "Formularz kontaktowy",
   - Social media: Facebook, Twitter, YouTube.
 

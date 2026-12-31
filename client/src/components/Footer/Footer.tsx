@@ -9,9 +9,6 @@ export default function Footer() {
           <p className={styles.brand}>
             Comp<span className={styles.brandAccent}>X</span>
           </p>
-          <p className={styles.claim}>
-            Najczęściej wybierany sprzęt komputerowy w internecie.
-          </p>
           <address className={styles.address}>
             CompX Sp. z o.o.
             <br />
@@ -35,6 +32,11 @@ export default function Footer() {
               </a>
             </li>
             <li className={styles.muted}>pon.–pt. 9:00–17:00</li>
+            <li>
+              <Link className={styles.link} to="/contact">
+                Formularz kontaktowy
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -70,6 +72,26 @@ export default function Footer() {
             <li className={styles.muted}>Darmowa dostawa od 299 zł</li>
             <li className={styles.muted}>Zwrot do 30 dni</li>
             <li className={styles.muted}>Gwarancja 24 miesiące</li>
+          </ul>
+        </div>
+
+        <div className={styles.column}>
+          <h2 className={styles.heading}>Social media</h2>
+          <ul className={styles.list}>
+            <li className={styles.muted}>
+              <p>
+                <a href="#">Facebook</a>
+              </p>
+              <p>
+                <a href="#">Instagram</a>
+              </p>
+              <p>
+                <a href="#">Twitter</a>
+              </p>
+              <p>
+                <a href="#">Youtube</a>
+              </p>
+            </li>
           </ul>
         </div>
       </div>
