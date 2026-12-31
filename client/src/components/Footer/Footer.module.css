@@ -30,7 +30,7 @@
 }
 
 .address {
-  margin-top: var(--space-3);
+  /* margin-top: var(--space-3); */
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-style: normal;
@@ -69,28 +69,18 @@
   color: var(--color-text-muted);
 }
 
-.bottom {
-  border-top: 1px solid var(--color-border);
-}
-
 .bottomInner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
+  border-top: 1px solid var(--color-border);
   padding-block: var(--space-4);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
+  text-align: center;
 }
 
 @media (min-width: 601px) {
   .inner {
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     grid-template-rows: 1fr;
-  }
-
-  .bottomInner {
-    justify-content: space-between;
   }
 }
 

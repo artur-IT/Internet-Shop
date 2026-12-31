@@ -10,12 +10,14 @@ export default function Footer() {
             Comp<span className={styles.brandAccent}>X</span>
           </p>
           <address className={styles.address}>
-            CompX Sp. z o.o.
+            Sp. z o.o.
             <br />
             ul. Komputerowa 12
             <br />
             43-186 Orzesze
           </address>
+          <p className={styles.address}>NIP 541 777 22 88</p>
+          <p className={styles.address}> KRS 0123456789</p>
         </div>
 
         <div className={styles.column}>
@@ -96,11 +98,11 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className={styles.bottom}>
-        <div className={`container ${styles.bottomInner}`}>
-          <p>© {new Date().getFullYear()} CompX. Projekt demonstracyjny.</p>
-          <p className={styles.muted}>NIP 000 000 00 00 · KRS 0000000000</p>
-        </div>
+      <div className={`container ${styles.bottomInner}`}>
+        <p>
+          © {new Date().getFullYear()} CompX. Projekt demonstracyjny{' '}
+          <a href="https://github.com/artur-IT">Artur-IT</a>
+        </p>
       </div>
     </footer>
   );

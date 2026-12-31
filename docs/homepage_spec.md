@@ -44,7 +44,6 @@ Każda sekcja zawiera rozwijane menu zawierające przykładowe podkategorie, kt�
 - "Informacje"
   - "O nas",
   - "Kontakt",
-  - "Blog",
   - "Polityka prywatności",
   - "Warunki korzystania z serwisu",
 - "Sklep"
