@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react';
-import Search from '../Search/Search';
 import styles from '../ProductMenu/ProductMenu.module.css';
 import ProductMenu from '../ProductMenu/ProductMenu';
 import type {Category} from '../../types/types';
@@ -95,10 +94,7 @@ export default function Header() {
   return (
     <header className={stylesHeader.header}>
       <TopNav />
-      <Search />
-
       <PromoSlider items={promotions || []} />
-
       <nav className={styles.menu} aria-label="Menu główne">
         <input
           type="checkbox"

@@ -8,6 +8,7 @@ import {useAuth} from '../../context/AuthContext';
 import {useState} from 'react';
 import Login from '../../pages/Login/Login';
 import UserPanel from '../UserPanel/UserPanel';
+import Search from '../Search/Search';
 
 export function TopNav() {
   const path = useRoute();
@@ -21,8 +22,7 @@ export function TopNav() {
   return (
     <div className={styles.bar}>
       <div className={`container ${styles.inner}`}>
-        <p className={styles.note}>Darmowa dostawa od 500 zł · zwrot 30 dni</p>
-
+        <Search />
         <nav className={styles.links} aria-label="Konto i koszyk">
           <Link
             to={'/cart'}

@@ -26,7 +26,7 @@ form {
 }
 
 form input {
-  padding: 4px 8px;
+  padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
 }
@@ -71,5 +71,8 @@ form input {
   .container {
     top: 40px;
     right: 0;
+  }
+  form input {
+    padding: 4px 8px;
   }
 }

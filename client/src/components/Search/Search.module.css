@@ -1,3 +1,7 @@
+search {
+  width: 50%;
+}
+
 .search {
   background-color: var(--color-surface);
   padding-block: var(--space-4) var(--space-3);
@@ -7,7 +11,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: 12px 24px;
+  padding: 0;
 }
 
 .topRow {
@@ -18,7 +22,7 @@
 }
 
 .logo {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: var(--space-2);
   color: var(--color-text);
@@ -42,6 +46,7 @@
   color: var(--color-on-accent);
   font-size: var(--text-base);
   font-weight: var(--weight-bold);
+  margin-right: 10px;
 }
 
 .logoAccent {
@@ -58,7 +63,10 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+  margin-left: 32px;
 }
 
 .search:focus-within {
@@ -68,7 +76,7 @@
 
 .searchInput {
   flex: 1;
-  min-width: 0;
+  width: 120px;
   min-height: 36px;
   border: 0;
   background: transparent;
@@ -98,13 +106,6 @@
   background-color: var(--color-accent-hover);
 }
 
-.utility {
-  display: none;
-  align-items: center;
-  gap: var(--space-4);
-  justify-self: end;
-}
-
 .filtered_products {
   position: absolute;
   flex-direction: column;
@@ -120,31 +121,8 @@
 }
 
 .filtered_products a:hover {
-  color: #000
+  color: #000;
 }
-
-.hotline {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.3;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.hotlineLabel {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-regular);
-  color: var(--color-text-muted);
-}
-
-.hotline a {
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-
-
 
 @media (min-width: 601px) {
   .topRow {
@@ -154,21 +132,26 @@
   .search {
     grid-column: 2;
     grid-row: 1;
+    margin-left: 0px;
   }
-
+  .inner {
+    padding: 6px 12px;
+  }
+  .logo {
+    display: inline-block;
+  }
+  .searchInput {
+    width: 100%;
+  }
 }
 
 @media (min-width: 1025px) {
-  .utility {
-    display: flex;
-  }
-
-  .hotline {
-    display: flex;
-  }
-
   .logo {
     font-size: var(--text-xl);
+  }
+
+  .search {
+    margin-left: 0px;
   }
 
   .mark {

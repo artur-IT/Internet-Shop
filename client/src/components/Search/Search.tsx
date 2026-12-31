@@ -76,13 +76,6 @@ export default function Search() {
                 : ''}
             </div>
           </div>
-
-          <div className={styles.utility}>
-            <p className={styles.hotline}>
-              <span className={styles.hotlineLabel}>Infolinia</span>
-              <a href="tel:+48321234567">32 123 45 67</a>
-            </p>
-          </div>
         </div>
       </div>
     </search>
