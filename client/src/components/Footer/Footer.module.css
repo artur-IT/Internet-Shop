@@ -76,7 +76,7 @@
 .bottomInner {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
   gap: var(--space-2);
   padding-block: var(--space-4);
   font-size: var(--text-xs);
@@ -87,6 +87,10 @@
   .inner {
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     grid-template-rows: 1fr;
+  }
+
+  .bottomInner {
+    justify-content: space-between;
   }
 }
 
